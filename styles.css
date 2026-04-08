@@ -712,7 +712,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--space-xl);
 }
 
@@ -980,6 +980,79 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     background: var(--border);
     margin-top: 60px;
     flex-shrink: 0;
+}
+
+/* ================================================
+   Regulatory Section
+   ================================================ */
+
+.regulatory {
+    background: var(--bg-primary);
+}
+
+.regulatory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-xl);
+}
+
+.regulatory-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.regulatory-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 24px var(--teal-glow);
+}
+
+.regulatory-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--space-lg);
+    color: var(--teal);
+    background: var(--teal-glow);
+    border-radius: 50%;
+    transition: box-shadow var(--transition-base);
+}
+
+.regulatory-card:hover .regulatory-icon {
+    box-shadow: 0 0 32px var(--teal-glow);
+}
+
+.regulatory-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: var(--space-md);
+}
+
+.regulatory-description {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+}
+
+.regulatory-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--teal);
+    transition: gap var(--transition-fast);
+}
+
+.regulatory-link:hover {
+    gap: var(--space-md);
 }
 
 /* ================================================
