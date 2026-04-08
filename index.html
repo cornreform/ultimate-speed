@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Speed Limited | 日本高端電動車進口</title>
+    <meta name="description" content="Ultimate Speed Limited 專營日本高端電動車進口業務，為香港消費者引進最優質的日本電動車。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-text">USL</span>
+                <span class="logo-line"></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#vehicles" class="nav-link">車款</a></li>
+                <li><a href="#services" class="nav-link">服務</a></li>
+                <li><a href="#about" class="nav-link">關於</a></li>
+                <li><a href="#contact" class="nav-link">聯絡</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">立即查詢</a>
+            <button class="nav-toggle" id="navToggle" aria-label="開啟選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="關閉選單">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <ul class="mobile-menu-links">
+            <li><a href="#vehicles" class="mobile-menu-link">車款</a></li>
+            <li><a href="#services" class="mobile-menu-link">服務</a></li>
+            <li><a href="#about" class="mobile-menu-link">關於</a></li>
+            <li><a href="#contact" class="mobile-menu-link">聯絡</a></li>
+            <li><a href="#contact" class="mobile-menu-cta">立即查詢</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <!-- CSS Animated Background -->
+        <div class="hero-bg">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-orb hero-orb-4"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-lines">
+                <div class="hero-line"></div>
+                <div class="hero-line"></div>
+                <div class="hero-line"></div>
+                <div class="hero-line"></div>
+                <div class="hero-line"></div>
+            </div>
+            <div class="hero-particles">
+                <div class="particle particle-1"></div>
+                <div class="particle particle-2"></div>
+                <div class="particle particle-3"></div>
+                <div class="particle particle-4"></div>
+                <div class="particle particle-5"></div>
+                <div class="particle particle-6"></div>
+                <div class="particle particle-7"></div>
+                <div class="particle particle-8"></div>
+                <div class="particle particle-9"></div>
+                <div class="particle particle-10"></div>
+            </div>
+        </div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-up">超越平凡</h1>
+            <p class="hero-subtitle animate-fade-up">日本頂級電動車，極致進口體驗</p>
+            <a href="#vehicles" class="hero-cta animate-fade-up">
+                <span>探索車款</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="hero-scroll">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section class="section vehicles" id="vehicles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-on-scroll">精選車款</h2>
+                <p class="section-subtitle animate-on-scroll">日本高端電動車，品質保證</p>
+            </div>
+            <div class="vehicle-filters animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="suv">SUV</button>
+                <button class="filter-btn" data-filter="sedan">轎車</button>
+                <button class="filter-btn" data-filter="sports">跑車</button>
+            </div>
+            <div class="vehicle-grid" id="vehicleGrid">
+                <!-- Vehicle cards will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-on-scroll">專業服務</h2>
+                <p class="section-subtitle animate-on-scroll">一站式進口解決方案</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="24" cy="24" r="20"/>
+                            <path d="M24 14v10l7 7"/>
+                            <circle cx="24" cy="24" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">專業評估</h3>
+                    <p class="service-description">深入分析進口可行性，確保符合香港法規及交通條例要求</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M24 4L4 14v16c0 10 8.5 14.5 20 22 11.5-7.5 20-12 20-22V14L24 4z"/>
+                            <path d="M16 24l6 6 10-12"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">電力安全報告</h3>
+                    <p class="service-description">全面檢測電動車電力系統，保障駕駛安全，讓您安心上路</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="8" y="8" width="32" height="32" rx="4"/>
+                            <path d="M16 24h16M24 16v16"/>
+                            <path d="M8 32h8M32 8v8"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">代理申請</h3>
+                    <p class="service-description">代辦所有進口文件及申請程序，省時省力，流程透明</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M8 36h32M12 36V20l12-8 12 8v16"/>
+                            <path d="M20 36v-8h8v8"/>
+                            <circle cx="24" cy="20" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">一站式交付</h3>
+                    <p class="service-description">從日本採購到香港驗車，全程無憂，交付即能上路</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-target="279">0</span>
+                    <span class="stat-plus">+</span>
+                    <span class="stat-label">電力安全報告</span>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-target="5">0</span>
+                    <span class="stat-plus">+</span>
+                    <span class="stat-label">年行業經驗</span>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-target="100">0</span>
+                    <span class="stat-plus">%</span>
+                    <span class="stat-label">客戶滿意度</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content animate-on-scroll">
+                    <h2 class="section-title">關於我們</h2>
+                    <p class="about-text">Ultimate Speed Limited 專營日本高端電動車進口業務。我們相信潔淨能源代表未來，致力為香港消費者引進最優質的日本電動車。</p>
+                    <p class="about-text">每一台車都經過嚴格電力安全檢測，確保客戶安心駕駛。公司多年深耕汽車進口行業，累積豐富經驗，熟悉香港交通條例及進itat進口法規，以專業態度為客戶提供一站式服務。</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                            <span>專業團隊</span>
+                        </div>
+                        <div class="about-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                            <span>品質保證</span>
+                        </div>
+                        <div class="about-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                            <span>透明流程</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual animate-on-scroll">
+                    <div class="about-shape about-shape-1"></div>
+                    <div class="about-shape about-shape-2"></div>
+                    <div class="about-shape about-shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-on-scroll">服務流程</h2>
+                <p class="section-subtitle animate-on-scroll">四個步驟，輕鬆擁有</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step animate-on-scroll">
+                    <span class="process-number">01</span>
+                    <div class="process-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 8v24M8 20h24"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">查詢</h3>
+                    <p class="process-description">聯絡我們，講解您的需求及心儀車款</p>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step animate-on-scroll">
+                    <span class="process-number">02</span>
+                    <div class="process-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="20" cy="20" r="14"/>
+                            <path d="M20 12v8l6 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">評估</h3>
+                    <p class="process-description">專業團隊分析進口可行性及費用</p>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step animate-on-scroll">
+                    <span class="process-number">03</span>
+                    <div class="process-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="6" y="10" width="28" height="20" rx="2"/>
+                            <path d="M6 16h28"/>
+                            <path d="M14 24h4M22 24h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">代理</h3>
+                    <p class="process-description">代辦所有進口程序及文件</p>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step animate-on-scroll">
+                    <span class="process-number">04</span>
+                    <div class="process-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M8 32V18l12-8 12 8v14"/>
+                            <path d="M20 32v-8h8v8"/>
+                            <circle cx="20" cy="18" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="process-title">交付</h3>
+                    <p class="process-description">汽車驗收，安心駕駛</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <h2 class="section-title">立即查詢</h2>
+                    <p class="contact-subtitle">填寫以下表格，我們將在24小時內回覆</p>
+                    <div class="contact-features">
+                        <div class="contact-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                            </svg>
+                            <span>電話咨詢</span>
+                        </div>
+                        <div class="contact-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 4h12c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2z"/>
+                                <path d="M2 6l8 6 8-6"/>
+                            </svg>
+                            <span>電郵回覆</span>
+                        </div>
+                        <div class="contact-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                            <span>專業跟進</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form animate-on-scroll" id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">姓名 <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                        <span class="form-error" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">電話 <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" class="form-input" required>
+                        <span class="form-error" id="phoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">電郵</label>
+                        <input type="email" id="email" name="email" class="form-input">
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle" class="form-label">車款興趣</label>
+                        <select id="vehicle" name="vehicle" class="form-input">
+                            <option value="">請選擇...</option>
+                            <option value="suv">SUV 車款</option>
+                            <option value="sedan">轎車</option>
+                            <option value="sports">跑車</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">訊息</label>
+                        <textarea id="message" name="message" class="form-input form-textarea" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" id="submitBtn">
+                        <span class="submit-text">提交查詢</span>
+                        <span class="submit-loading">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="10" cy="10" r="8" stroke-dasharray="50" stroke-dashoffset="10"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <p class="form-privacy">我們重視您的私隱，不會向第三方透露您的資料。</p>
+                    <div class="form-success" id="formSuccess">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                            <path d="M22 4L12 14.01l-3-3"/>
+                        </svg>
+                        <span>提交成功！我們將盡快與您聯絡。</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">USL</span>
+                    <span class="logo-line"></span>
+                </div>
+                <p class="footer-company">Ultimate Speed Limited</p>
+                <p class="footer-copyright">版權所有 2026 Ultimate Speed Limited. 版權所有。</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="2" width="20" height="20" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="18" cy="6" r="1"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+                        <rect x="2" y="9" width="4" height="12"/>
+                        <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
