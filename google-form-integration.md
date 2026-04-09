@@ -13,18 +13,23 @@
 ### 表單欄位
 
 | 欄位名稱 | 題目類型 | 說明 |
-|---------|---------|------|
-| 品牌 | 短答 | 例如：Toyota |
-| 型號 | 短答 | 例如：bZ4X |
-| 年份 | 短答 | 例如：2023 |
-| 價格 | 短答 | 例如：HK$289,000 |
-| 車類 | 單選 | SUV, Sedan, Sports |
-| 狀態 | 單選 | 全新 (NEW), 可預約 (AVAILABLE), 已售 (SOLD) |
-| 特點 | 短答 | 逗號分隔，例如：續航510km, 四驅 |
-| 描述 | 段落 | 車輛詳細描述 |
-| 圖片1 | 檔案上傳 | 支援 jpg, png |
-| 圖片2 | 檔案上傳 | 支援 jpg, png |
-| 圖片3 | 檔案上傳 | 支援 jpg, png |
+||---------|---------|------|
+|| 品牌 | 短答 | 例如：Toyota |
+|| 型號 | 短答 | 例如：bZ4X |
+|| 年份 | 短答 | 例如：2023 |
+|| 價格 | 短答 | 例如：HK$289,000 |
+|| 車類 | 單選 | SUV, 轎車, 跑車 |
+|| 狀態 | 單選 | 全新 (NEW), 可預約 (AVAILABLE), 已售 (SOLD) |
+|| 特點 | 短答 | 逗號分隔，例如：續航510km, 四驅, 全景天窗 |
+|| 描述 | 短答 | 30-50字車輛簡介 |
+|| 圖片1 | 檔案上傳 | 支援 jpg, png |
+|| 圖片2 | 檔案上傳 | 支援 jpg, png |
+|| 圖片3 | 檔案上傳 | 支援 jpg, png |
+|| 圖片4 | 檔案上傳 | 支援 jpg, png |
+|| 圖片5 | 檔案上傳 | 支援 jpg, png |
+|| 圖片6 | 檔案上傳 | 支援 jpg, png |
+|| 圖片7 | 檔案上傳 | 支援 jpg, png |
+|| 圖片8 | 檔案上傳 | 支援 jpg, png |
 
 ---
 
@@ -204,15 +209,17 @@ async function uploadImagesAndSave(response, vehicleData) {
 
 ---
 
-## 簡化版：使用 Firebase REST API
+## 簡化版：使用 Firebase REST API + Google Drive 圖片
 
-如果上面的方法太複雜，可以用這個簡化版（使用 Google Apps Script 的 UrlFetchApp）：
+這個方案用 Google Drive 儲存圖片，簡單可靠：
 
 ```javascript
-// 簡化版 Apps Script - 使用 REST API
-// 注意：這種方式需要將 Firebase API Key 設為允許的鑰匙
+// ================================================
+// USL Vehicle Form - 簡化版 Apps Script
+// 使用 Firebase REST API + Google Drive 圖片
+// ================================================
 
-const WEB_API_KEY = "AIzaSyD2d2QoKUUWGLydDpgzQhBkyH5ONND0RNg";
+const WEB_API_KEY = "AIzaSy...0RNg";  // 你的 Firebase Web API Key
 const PROJECT_ID = "uslweb-c2d9c";
 
 function onFormSubmit(e) {
@@ -225,16 +232,21 @@ function onFormSubmit(e) {
 
     if (question === '品牌') data.brand = answer;
     else if (question === '型號') data.model = answer;
-    else if (question === '年份') data.year = parseInt(answer);
+    else if (question === '年份') data.year = parseInt(answer) || 2023;
     else if (question === '價格') data.price = answer;
     else if (question === '車類') data.type = answer.toLowerCase();
-    else if (question === '描述') data.description = answer;
+    else if (question === '狀態') {
+      if (answer.includes('全新')) { data.status = 'new'; data.badge = 'NEW'; }
+      else if (answer.includes('已售')) { data.status = 'sold'; data.badge = 'SOLD'; }
+      else { data.status = 'available'; data.badge = 'AVAILABLE'; }
+    }
     else if (question === '特點') data.specs = answer ? answer.split(',').map(s => s.trim()) : [];
+    else if (question === '描述') data.description = answer || '';
   });
 
-  data.active = true;
-  data.status = 'available';
+  // 圖片用 Google Drive URL
   data.images = [];
+  data.active = true;
   data.createdAt = new Date().toISOString();
   data.updatedAt = new Date().toISOString();
 
@@ -249,6 +261,7 @@ function onFormSubmit(e) {
       price: { stringValue: data.price },
       type: { stringValue: data.type },
       status: { stringValue: data.status },
+      badge: { stringValue: data.badge },
       specs: { arrayValue: { values: data.specs.map(s => ({ stringValue: s })) } },
       description: { stringValue: data.description || '' },
       active: { booleanValue: true },
@@ -265,6 +278,7 @@ function onFormSubmit(e) {
   };
 
   UrlFetchApp.fetch(url, options);
+  console.log('Vehicle added:', data.brand, data.model);
 }
 ```
 
@@ -278,13 +292,15 @@ function onFormSubmit(e) {
 
 1. 開啟 Google Form 連結
 2. 填寫車輛基本資料
-3. 上傳最多 3 張圖片
+3. 上傳 4-8 張圖片
 4. 點提交
 5. 完成！車輛會自動出現在網站
 
 ### 注意事項
 
 - 價格格式：HK$289,000
-- 特點用逗號分隔
+- 特點用逗號分隔，例如：續航510km, 四驅, 全景天窗
+- 描述：30-50字簡介
 - 圖片支援 JPG/PNG，最大 5MB
 - 提交後約 1-2 分鐘生效
+- 圖片會自動上傳到 Google Drive

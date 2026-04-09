@@ -91,7 +91,7 @@ async function loadVehicles() {
     list.innerHTML = '<div class="loading-spinner">載入中...</div>';
 
     try {
-        const snapshot = await db.collection('Vehicles')
+        const snapshot = await db.collection('vehicles')
             .orderBy('createdAt', 'desc')
             .get();
 
@@ -290,7 +290,7 @@ async function submitVehicle() {
         };
 
         // Add to Firestore
-        await db.collection('Vehicles').add(vehicleData);
+        await db.collection('vehicles').add(vehicleData);
 
         // Reset form
         document.getElementById('addVehicleForm').reset();
@@ -389,7 +389,7 @@ async function saveVehicle() {
     };
 
     try {
-        await db.collection('Vehicles').doc(vehicleId).update(vehicleData);
+        await db.collection('vehicles').doc(vehicleId).update(vehicleData);
         closeEditModal();
         loadVehicles();
     } catch (error) {
@@ -406,7 +406,7 @@ async function deleteVehicle(vehicleId) {
     if (!confirm('確定要刪除這輛車嗎？')) return;
 
     try {
-        await db.collection('Vehicles').doc(vehicleId).delete();
+        await db.collection('vehicles').doc(vehicleId).delete();
         loadVehicles();
     } catch (error) {
         console.error('Error deleting vehicle:', error);
