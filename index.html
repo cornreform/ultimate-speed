@@ -501,6 +501,95 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
-</body>
-</html>
+    <!-- Firebase SDK -->
+    <!-- Vehicle Detail Modal -->
+    <div class="modal-overlay" id="vehicleModal">
+        <div class="modal-container">
+            <button class="modal-close" id="vehicleModalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-content vehicle-detail-modal">
+                <div class="vehicle-gallery">
+                    <div class="gallery-main">
+                        <img src="" alt="" id="galleryMainImage">
+                        <button class="gallery-nav gallery-prev" id="galleryPrev">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <button class="gallery-nav gallery-next" id="galleryNext">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="gallery-thumbnails" id="galleryThumbnails"></div>
+                </div>
+                <div class="vehicle-detail-content">
+                    <div class="vehicle-detail-header">
+                        <span class="vehicle-detail-badge" id="vehicleBadge"></span>
+                        <h2 class="vehicle-detail-title" id="vehicleTitle"></h2>
+                        <div class="vehicle-detail-price" id="vehiclePrice"></div>
+                    </div>
+                    <div class="vehicle-detail-specs" id="vehicleSpecs"></div>
+                    <p class="vehicle-detail-description" id="vehicleDescription"></p>
+                    <button class="btn-primary booking-cta" id="openBookingModal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                        預約睇車
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-container">
+            <button class="modal-close" id="bookingModalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-content booking-modal-content">
+                <h2 class="booking-title">預約睇車</h2>
+                <p class="booking-subtitle" id="bookingVehicleName"></p>
+                <div class="booking-form">
+                    <div class="booking-section">
+                        <h3 class="booking-section-title">選擇日期</h3>
+                        <div class="date-grid" id="dateGrid"></div>
+                    </div>
+                    <div class="booking-section">
+                        <h3 class="booking-section-title">選擇時間</h3>
+                        <div class="time-slots" id="timeSlots"></div>
+                    </div>
+                    <div class="booking-section">
+                        <h3 class="booking-section-title">您的資料</h3>
+                        <div class="form-group">
+                            <label for="clientName" class="form-label">姓名 <span class="required">*</span></label>
+                            <input type="text" id="clientName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPhone" class="form-label">電話 <span class="required">*</span></label>
+                            <input type="tel" id="clientPhone" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="booking-section">
+                        <h3 class="booking-section-title">聯絡同事</h3>
+                        <div class="colleague-list" id="colleagueList"></div>
+                    </div>
+                    <button class="btn-primary booking-submit" id="confirmBooking" disabled>
+                        確認預約
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js">

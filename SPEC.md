@@ -333,31 +333,90 @@ Ultimate Speed Limited 專營日本高端電動車進口業務。我們相信潔
 
 ### Phase 1: Foundation
 - [x] SPEC.md written
-- [ ] HTML structure with semantic markup
-- [ ] CSS design system (variables, base styles)
-- [ ] Logo SVG creation
-- [ ] Responsive layout
+- [x] HTML structure with semantic markup
+- [x] CSS design system (variables, base styles)
+- [x] Logo SVG creation
+- [x] Responsive layout
 
-### Phase 2: Visual Polish
-- [ ] Manim hero animation
-- [ ] SVG icons (services, navigation)
-- [ ] Scroll animations (Intersection Observer)
-- [ ] Vehicle card component
+### Phase 2: Firebase Integration & Vehicle System
+- [x] Firebase project setup (Firestore, Storage, Auth)
+- [ ] Vehicle Detail Modal (gallery + booking)
+- [ ] Firestore vehicle data loading (real-time)
+- [ ] Admin Panel (login, CRUD, image upload)
+- [ ] Google Form + Apps Script integration
+- [ ] Booking System (calendar + WhatsApp)
 
-### Phase 3: Functionality
-- [ ] Mobile menu (hamburger → overlay)
-- [ ] Contact form validation
-- [ ] Stats counter animation
-- [ ] Smooth scroll navigation
+### Phase 3: Visual Polish
+- [ ] Manim hero animation (optional - CSS fallback exists)
+- [ ] Stats counter animation (Intersection Observer ready)
 
 ### Phase 4: Content & Launch
-- [ ] Real vehicle data
-- [ ] Photos for vehicles
+- [ ] Real vehicle data in Firestore
+- [ ] Seed data population script
 - [ ] GitHub Pages deployment
 
 ---
 
-## 10. Key Design Decisions Summary
+## 10. Firebase Architecture
+
+### Firestore Structure
+```
+vehicles/{vehicleId}
+  - brand: string
+  - model: string
+  - year: number
+  - price: string
+  - type: 'suv' | 'sedan' | 'sports'
+  - specs: string[]
+  - images: string[] (Storage URLs)
+  - status: 'available' | 'new' | 'sold'
+  - createdAt: timestamp
+  - updatedAt: timestamp
+
+config/colleagues
+  - list: [{name: string, phone: string}]
+
+bookings/{bookingId}
+  - vehicleId: string
+  - vehicleName: string
+  - date: string
+  - time: string
+  - clientName: string
+  - clientPhone: string
+  - colleagueName: string
+  - colleaguePhone: string
+  - status: 'pending' | 'confirmed'
+  - createdAt: timestamp
+```
+
+### Firebase Config
+```javascript
+const firebaseConfig = {
+  apiKey: "AIzaSyD2d2QoKUUWGLydDpgzQhBkyH5ONND0RNg",
+  authDomain: "uslweb-c2d9c.firebaseapp.com",
+  databaseURL: "https://uslweb-c2d9c-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "uslweb-c2d9c",
+  storageBucket: "uslweb-c2d9c.firebasestorage.app",
+  messagingSenderId: "450947693009",
+  appId: "1:450947693009:web:ab539d7233e04f8c0b48f0"
+};
+```
+
+### Admin Panel
+- Path: /admin/index.html (separate from main site)
+- Auth: Firebase Email/Password
+- Features: Vehicle CRUD, image upload, status toggle
+
+### Booking Flow
+1. Client clicks vehicle card → Detail Modal
+2. Client clicks "預約睇車" → Booking Modal
+3. Select date (14 days, Mon-Sat) + time slot (10:00-17:00)
+4. Enter name + phone + select colleague
+5. Confirm → Opens wa.me link with pre-filled message
+
+---
+
+## 11. Key Design Decisions Summary
 
 | Decision | Choice | Reason |
 |----------|--------|--------|

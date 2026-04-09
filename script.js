@@ -393,3 +393,465 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// ================================================
+// Firebase Vehicle Data (loaded from Firestore)
+// ================================================
+
+let vehiclesData = [];
+let currentVehicle = null;
+let currentGalleryIndex = 0;
+let selectedDate = null;
+let selectedTime = null;
+let selectedColleague = null;
+let colleagues = [];
+
+// Load vehicles from Firestore
+async function loadVehiclesFromFirestore() {
+    const grid = document.getElementById('vehicleGrid');
+    if (!grid) return;
+
+    try {
+        const snapshot = await db.collection('vehicles')
+            .where('active', '==', true)
+            .orderBy('createdAt', 'desc')
+            .get();
+
+        vehiclesData = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        // If no vehicles in Firestore, use sample data
+        if (vehiclesData.length === 0) {
+            console.log('No vehicles in Firestore, using sample data');
+            vehiclesData = getSampleVehicles();
+        }
+
+        renderVehicleGrid(vehiclesData);
+    } catch (error) {
+        console.error('Error loading vehicles:', error);
+        vehiclesData = getSampleVehicles();
+        renderVehicleGrid(vehiclesData);
+    }
+}
+
+function getSampleVehicles() {
+    return [
+        {
+            id: 'VEH-001',
+            brand: 'Toyota',
+            model: 'bZ4X',
+            year: 2023,
+            price: 'HK$289,000',
+            type: 'suv',
+            specs: ['續航510km', '四驅', '全景天窗'],
+            badge: 'NEW',
+            images: ['https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800&q=80'],
+            status: 'new',
+            description: 'Toyota bZ4X 是品牌首款全新電動 SUV，採用 e-TNGA 平台打造，續航力達 510km，標配四驅系統及全景天窗。'
+        },
+        {
+            id: 'VEH-002',
+            brand: 'Lexus',
+            model: 'RZ',
+            year: 2023,
+            price: 'HK$425,000',
+            type: 'suv',
+            specs: ['續航450km', '雙馬達', 'Mark Levinson'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80'],
+            status: 'available',
+            description: 'Lexus RZ 是品牌首款純電動 SUV，搭載雙摩打電動四驅系統，配备顶级 Mark Levinson 音響。'
+        },
+        {
+            id: 'VEH-003',
+            brand: 'Nissan',
+            model: 'Ariya',
+            year: 2023,
+            price: 'HK$319,000',
+            type: 'suv',
+            specs: ['續航480km', 'e-4ORCE', 'ProPILOT'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-16146444772-0b3e9b56f5b3?w=800&q=80'],
+            status: 'available',
+            description: 'Nissan Ariya 結合時尚轎跑車設計與實用 SUV 空間，e-4ORCE 四驅技術提供卓越穩定性。'
+        },
+        {
+            id: 'VEH-004',
+            brand: 'Toyota',
+            model: 'bZ4X',
+            year: 2024,
+            price: 'HK$315,000',
+            type: 'sedan',
+            specs: ['續航500km', '單摩打', 'XLE配置'],
+            badge: 'NEW',
+            images: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'],
+            status: 'new',
+            description: '2024 年新版 Toyota bZ4X，續航力提升至 500km，單摩打前驅設定，XLE 高配版本。'
+        },
+        {
+            id: 'VEH-005',
+            brand: 'Mazda',
+            model: 'MX-30',
+            year: 2023,
+            price: 'HK$265,000',
+            type: 'sedan',
+            specs: ['續航256km', '對開門', 'eco內飾'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&q=80'],
+            status: 'available',
+            description: 'Mazda MX-30 採用獨特的對開式車門設計，eco 環保內飾物料，續航 256km。'
+        },
+        {
+            id: 'VEH-006',
+            brand: 'Subaru',
+            model: 'Solterra',
+            year: 2023,
+            price: 'HK$359,000',
+            type: 'suv',
+            specs: ['續航465km', '四驅', 'X-MODE'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'],
+            status: 'available',
+            description: 'Subaru Solterra 與 Toyota 共同開發，標配 X-MODE 越野模式及四驅系統。'
+        }
+    ];
+}
+
+function renderVehicleGrid(vehicles) {
+    const grid = document.getElementById('vehicleGrid');
+    if (!grid) return;
+
+    grid.innerHTML = vehicles.map((v, i) => `
+        <div class="vehicle-card animate-on-scroll" data-id="${v.id}" style="transition-delay: ${i * 100}ms">
+            <div class="vehicle-image">
+                <img src="${v.images?.[0] || v.image || ''}" alt="${v.brand} ${v.model}" loading="lazy">
+                ${v.badge ? `<span class="vehicle-badge ${v.status === 'sold' ? 'sold' : ''}">${v.badge}</span>` : ''}
+            </div>
+            <div class="vehicle-content">
+                <h3 class="vehicle-title">${v.year} ${v.brand} ${v.model}</h3>
+                <div class="vehicle-price">${v.price}</div>
+                <div class="vehicle-specs">
+                    ${(v.specs || []).map(s => `<span class="vehicle-spec">${s}</span>`).join('')}
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    // Attach click handlers
+    grid.querySelectorAll('.vehicle-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const vehicle = vehiclesData.find(v => v.id === card.dataset.id);
+            if (vehicle) openVehicleModal(vehicle);
+        });
+    });
+
+    // Re-observe for scroll animation
+    initScrollAnimations();
+}
+
+// ================================================
+// Vehicle Detail Modal
+// ================================================
+
+function openVehicleModal(vehicle) {
+    currentVehicle = vehicle;
+    currentGalleryIndex = 0;
+
+    // Set badge
+    const badgeEl = document.getElementById('vehicleBadge');
+    badgeEl.textContent = vehicle.badge || (vehicle.status === 'available' ? 'AVAILABLE' : vehicle.status?.toUpperCase() || '');
+    badgeEl.className = 'vehicle-detail-badge ' + (vehicle.status === 'sold' ? 'sold' : vehicle.status === 'available' ? 'available' : '');
+
+    // Set title and price
+    document.getElementById('vehicleTitle').textContent = `${vehicle.year} ${vehicle.brand} ${vehicle.model}`;
+    document.getElementById('vehiclePrice').textContent = vehicle.price;
+
+    // Set specs
+    const specsEl = document.getElementById('vehicleSpecs');
+    specsEl.innerHTML = (vehicle.specs || []).map(s => `<span class="vehicle-spec-tag">${s}</span>`).join('');
+
+    // Set description
+    document.getElementById('vehicleDescription').textContent = vehicle.description || '';
+
+    // Initialize gallery
+    initGallery(vehicle.images || [vehicle.image]);
+
+    // Show modal
+    document.getElementById('vehicleModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function initGallery(images) {
+    const mainImage = document.getElementById('galleryMainImage');
+    const thumbnails = document.getElementById('galleryThumbnails');
+
+    mainImage.src = images[0] || '';
+
+    thumbnails.innerHTML = images.map((img, i) => `
+        <div class="gallery-thumb ${i === 0 ? 'active' : ''}" data-index="${i}">
+            <img src="${img}" alt="Thumbnail ${i + 1}">
+        </div>
+    `).join('');
+
+    thumbnails.querySelectorAll('.gallery-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+            currentGalleryIndex = parseInt(thumb.dataset.index);
+            mainImage.src = images[currentGalleryIndex];
+            thumbnails.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        });
+    });
+}
+
+function navigateGallery(direction) {
+    if (!currentVehicle) return;
+    const images = currentVehicle.images || [currentVehicle.image];
+    currentGalleryIndex = (currentGalleryIndex + direction + images.length) % images.length;
+
+    document.getElementById('galleryMainImage').src = images[currentGalleryIndex];
+    document.querySelectorAll('.gallery-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === currentGalleryIndex);
+    });
+}
+
+function closeVehicleModal() {
+    document.getElementById('vehicleModal').classList.remove('active');
+    document.body.style.overflow = '';
+    currentVehicle = null;
+}
+
+// ================================================
+// Booking Modal
+// ================================================
+
+async function openBookingModal() {
+    if (!currentVehicle) return;
+
+    document.getElementById('bookingVehicleName').textContent = `${currentVehicle.year} ${currentVehicle.brand} ${currentVehicle.model}`;
+
+    // Reset selections
+    selectedDate = null;
+    selectedTime = null;
+    selectedColleague = null;
+
+    // Load colleagues
+    await loadColleagues();
+
+    // Render date grid (next 14 days, skip Sundays)
+    renderDateGrid();
+
+    // Render time slots
+    renderTimeSlots();
+
+    // Clear form
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+
+    // Update submit button
+    updateBookingSubmitState();
+
+    // Switch modal
+    document.getElementById('vehicleModal').classList.remove('active');
+    document.getElementById('bookingModal').classList.add('active');
+}
+
+async function loadColleagues() {
+    const colleagueList = document.getElementById('colleagueList');
+    colleagueList.innerHTML = '<div style="color: var(--muted)">載入中...</div>';
+
+    try {
+        const doc = await db.collection('config').doc('colleagues').get();
+        if (doc.exists && doc.data().list) {
+            colleagues = doc.data().list;
+        } else {
+            // Default colleagues
+            colleagues = [
+                { name: 'Sunny', phone: '85256781234' },
+                { name: 'KL', phone: '85256781235' }
+            ];
+        }
+    } catch (error) {
+        console.error('Error loading colleagues:', error);
+        colleagues = [
+            { name: 'Sunny', phone: '85256781234' },
+            { name: 'KL', phone: '85256781235' }
+        ];
+    }
+
+    colleagueList.innerHTML = colleagues.map((c, i) => `
+        <div class="colleague-item" data-index="${i}">
+            <div class="colleague-avatar">${c.name.charAt(0)}</div>
+            <div class="colleague-info">
+                <div class="colleague-name">${c.name}</div>
+                <div class="colleague-phone">${c.phone}</div>
+            </div>
+            <div class="colleague-check"></div>
+        </div>
+    `).join('');
+
+    colleagueList.querySelectorAll('.colleague-item').forEach(item => {
+        item.addEventListener('click', () => {
+            colleagueList.querySelectorAll('.colleague-item').forEach(i => i.classList.remove('selected'));
+            item.classList.add('selected');
+            selectedColleague = colleagues[parseInt(item.dataset.index)];
+            updateBookingSubmitState();
+        });
+    });
+}
+
+function renderDateGrid() {
+    const grid = document.getElementById('dateGrid');
+    const days = [];
+    const today = new Date();
+
+    for (let i = 0; i < 14; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+
+        // Skip Sundays
+        if (date.getDay() === 0) continue;
+
+        days.push(date);
+    }
+
+    grid.innerHTML = days.map(date => {
+        const dayName = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
+        const dayNum = date.getDate();
+        const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        const isWeekend = date.getDay() === 6; // Saturday
+
+        return `
+            <div class="date-cell" data-date="${dateStr}">
+                <span class="date-day-name">${dayName}</span>
+                <span class="date-day-num">${dayNum}</span>
+            </div>
+        `;
+    }).join('');
+
+    grid.querySelectorAll('.date-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+            grid.querySelectorAll('.date-cell').forEach(c => c.classList.remove('selected'));
+            cell.classList.add('selected');
+            selectedDate = cell.dataset.date;
+            updateBookingSubmitState();
+        });
+    });
+}
+
+function renderTimeSlots() {
+    const container = document.getElementById('timeSlots');
+    const times = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
+
+    container.innerHTML = times.map(time => `
+        <div class="time-slot" data-time="${time}">${time}</div>
+    `).join('');
+
+    container.querySelectorAll('.time-slot').forEach(slot => {
+        slot.addEventListener('click', () => {
+            container.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            slot.classList.add('selected');
+            selectedTime = slot.dataset.time;
+            updateBookingSubmitState();
+        });
+    });
+}
+
+function updateBookingSubmitState() {
+    const btn = document.getElementById('confirmBooking');
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+
+    const isValid = selectedDate && selectedTime && name && phone && selectedColleague;
+    btn.disabled = !isValid;
+}
+
+function confirmBooking() {
+    if (!selectedDate || !selectedTime || !selectedColleague) return;
+
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const vehicleName = `${currentVehicle.year} ${currentVehicle.brand} ${currentVehicle.model}`;
+
+    const message = `預約睇車%0A%0A` +
+        `車型: ${vehicleName}%0A` +
+        `日期: ${selectedDate}%0A` +
+        `時間: ${selectedTime}%0A` +
+        `客戶: ${name}%0A` +
+        `電話: ${phone}`;
+
+    const whatsappUrl = `https://wa.me/${selectedColleague.phone}?text=${message}`;
+
+    window.open(whatsappUrl, '_blank');
+
+    // Close booking modal
+    document.getElementById('bookingModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeBookingModal() {
+    document.getElementById('bookingModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// ================================================
+// Initialize Modal Event Listeners
+// ================================================
+
+function initModals() {
+    // Vehicle modal close
+    document.getElementById('vehicleModalClose')?.addEventListener('click', closeVehicleModal);
+    document.getElementById('openBookingModal')?.addEventListener('click', openBookingModal);
+
+    // Gallery navigation
+    document.getElementById('galleryPrev')?.addEventListener('click', () => navigateGallery(-1));
+    document.getElementById('galleryNext')?.addEventListener('click', () => navigateGallery(1));
+
+    // Booking modal close
+    document.getElementById('bookingModalClose')?.addEventListener('click', closeBookingModal);
+    document.getElementById('confirmBooking')?.addEventListener('click', confirmBooking);
+
+    // Form validation
+    document.getElementById('clientName')?.addEventListener('input', updateBookingSubmitState);
+    document.getElementById('clientPhone')?.addEventListener('input', updateBookingSubmitState);
+
+    // Close on overlay click
+    document.getElementById('vehicleModal')?.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) closeVehicleModal();
+    });
+    document.getElementById('bookingModal')?.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) closeBookingModal();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (document.getElementById('bookingModal')?.classList.contains('active')) {
+                closeBookingModal();
+            } else if (document.getElementById('vehicleModal')?.classList.contains('active')) {
+                closeVehicleModal();
+            }
+        }
+    });
+
+    // Replace initVehicleGrid with Firestore loading
+    const originalInit = window.initVehicleGrid;
+    window.initVehicleGrid = () => {
+        loadVehiclesFromFirestore();
+    };
+}
+
+// ================================================
+// Update DOMContentLoaded
+// ================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    initNavigation();
+    initMobileMenu();
+    initScrollAnimations();
+    initModals();
+    initVehicleGrid(); // Now loads from Firestore
+    initStatsCounter();
+    initContactForm();
+});
