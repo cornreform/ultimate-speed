@@ -106,7 +106,7 @@ function initVehicleGrid() {
     const vehicles = [
         {
             id: 'VEH-001',
-            brand: 'Toyota',
+            make: 'Toyota',
             model: 'bZ4X',
             year: 2023,
             price: 'HK$289,000',
@@ -117,7 +117,7 @@ function initVehicleGrid() {
         },
         {
             id: 'VEH-002',
-            brand: 'Lexus',
+            make: 'Lexus',
             model: 'RZ',
             year: 2023,
             price: 'HK$425,000',
@@ -128,7 +128,7 @@ function initVehicleGrid() {
         },
         {
             id: 'VEH-003',
-            brand: 'Nissan',
+            make: 'Nissan',
             model: 'Ariya',
             year: 2023,
             price: 'HK$319,000',
@@ -139,7 +139,7 @@ function initVehicleGrid() {
         },
         {
             id: 'VEH-004',
-            brand: 'Toyota',
+            make: 'Toyota',
             model: 'bZ4X',
             year: 2024,
             price: 'HK$315,000',
@@ -150,7 +150,7 @@ function initVehicleGrid() {
         },
         {
             id: 'VEH-005',
-            brand: 'Mazda',
+            make: 'Mazda',
             model: 'MX-30',
             year: 2023,
             price: 'HK$265,000',
@@ -161,7 +161,7 @@ function initVehicleGrid() {
         },
         {
             id: 'VEH-006',
-            brand: 'Subaru',
+            make: 'Subaru',
             model: 'Solterra',
             year: 2023,
             price: 'HK$359,000',
@@ -181,11 +181,11 @@ function initVehicleGrid() {
         grid.innerHTML = filtered.map((v, i) => `
             <div class="vehicle-card animate-on-scroll" data-id="${v.id}" style="transition-delay: ${i * 100}ms">
                 <div class="vehicle-image">
-                    <img src="${v.image}" alt="${v.brand} ${v.model}" loading="lazy">
+                    <img src="${v.image}" alt="${v.make} ${v.model}" loading="lazy">
                     ${v.badge ? `<span class="vehicle-badge ${v.badge === 'SOLD' ? 'sold' : ''}">${v.badge}</span>` : ''}
                 </div>
                 <div class="vehicle-content">
-                    <h3 class="vehicle-title">${v.year} ${v.brand} ${v.model}</h3>
+                    <h3 class="vehicle-title">${v.year} ${v.make} ${v.model}</h3>
                     <div class="vehicle-price">${v.price}</div>
                     <div class="vehicle-specs">
                         ${v.specs.map(s => `<span class="vehicle-spec">${s}</span>`).join('')}
@@ -440,7 +440,7 @@ function getSampleVehicles() {
     return [
         {
             id: 'VEH-001',
-            brand: 'Toyota',
+            make: 'Toyota',
             model: 'bZ4X',
             year: 2023,
             price: 'HK$289,000',
@@ -453,7 +453,7 @@ function getSampleVehicles() {
         },
         {
             id: 'VEH-002',
-            brand: 'Lexus',
+            make: 'Lexus',
             model: 'RZ',
             year: 2023,
             price: 'HK$425,000',
@@ -466,7 +466,7 @@ function getSampleVehicles() {
         },
         {
             id: 'VEH-003',
-            brand: 'Nissan',
+            make: 'Nissan',
             model: 'Ariya',
             year: 2023,
             price: 'HK$319,000',
@@ -479,7 +479,7 @@ function getSampleVehicles() {
         },
         {
             id: 'VEH-004',
-            brand: 'Toyota',
+            make: 'Toyota',
             model: 'bZ4X',
             year: 2024,
             price: 'HK$315,000',
@@ -492,7 +492,7 @@ function getSampleVehicles() {
         },
         {
             id: 'VEH-005',
-            brand: 'Mazda',
+            make: 'Mazda',
             model: 'MX-30',
             year: 2023,
             price: 'HK$265,000',
@@ -505,7 +505,7 @@ function getSampleVehicles() {
         },
         {
             id: 'VEH-006',
-            brand: 'Subaru',
+            make: 'Subaru',
             model: 'Solterra',
             year: 2023,
             price: 'HK$359,000',
@@ -526,11 +526,11 @@ function renderVehicleGrid(vehicles) {
     grid.innerHTML = vehicles.map((v, i) => `
         <div class="vehicle-card animate-on-scroll" data-id="${v.id}" style="transition-delay: ${i * 100}ms">
             <div class="vehicle-image">
-                <img src="${v.images?.[0] || v.image || ''}" alt="${v.brand} ${v.model}" loading="lazy">
+                <img src="${v.images?.[0] || v.image || ''}" alt="${v.make} ${v.model}" loading="lazy">
                 ${v.badge ? `<span class="vehicle-badge ${v.status === 'sold' ? 'sold' : ''}">${v.badge}</span>` : ''}
             </div>
             <div class="vehicle-content">
-                <h3 class="vehicle-title">${v.year} ${v.brand} ${v.model}</h3>
+                <h3 class="vehicle-title">${v.year} ${v.make} ${v.model}</h3>
                 <div class="vehicle-price">${v.price}</div>
                 <div class="vehicle-specs">
                     ${(v.specs || []).map(s => `<span class="vehicle-spec">${s}</span>`).join('')}
@@ -565,7 +565,7 @@ function openVehicleModal(vehicle) {
     badgeEl.className = 'vehicle-detail-badge ' + (vehicle.status === 'sold' ? 'sold' : vehicle.status === 'available' ? 'available' : '');
 
     // Set title and price
-    document.getElementById('vehicleTitle').textContent = `${vehicle.year} ${vehicle.brand} ${vehicle.model}`;
+    document.getElementById('vehicleTitle').textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
     document.getElementById('vehiclePrice').textContent = vehicle.price;
 
     // Set specs
@@ -629,7 +629,7 @@ function closeVehicleModal() {
 async function openBookingModal() {
     if (!currentVehicle) return;
 
-    document.getElementById('bookingVehicleName').textContent = `${currentVehicle.year} ${currentVehicle.brand} ${currentVehicle.model}`;
+    document.getElementById('bookingVehicleName').textContent = `${currentVehicle.year} ${currentVehicle.make} ${currentVehicle.model}`;
 
     // Reset selections
     selectedDate = null;
@@ -772,7 +772,7 @@ function confirmBooking() {
 
     const name = document.getElementById('clientName').value.trim();
     const phone = document.getElementById('clientPhone').value.trim();
-    const vehicleName = `${currentVehicle.year} ${currentVehicle.brand} ${currentVehicle.model}`;
+    const vehicleName = `${currentVehicle.year} ${currentVehicle.make} ${currentVehicle.model}`;
 
     const message = `預約睇車%0A%0A` +
         `車型: ${vehicleName}%0A` +

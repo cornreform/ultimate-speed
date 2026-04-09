@@ -133,10 +133,10 @@ function renderVehicleList() {
     list.innerHTML = filtered.map(v => `
         <div class="vehicle-item" data-id="${v.id}">
             <div class="vehicle-thumb">
-                <img src="${v.images?.[0] || ''}" alt="${v.brand} ${v.model}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22><rect fill=%22%231A1A1A%22 width=%22100%22 height=%2260%22/><text x=%2250%22 y=%2235%22 text-anchor=%22middle%22 fill=%22%238A8A8A%22 font-size=%2212%22>No Image</text></svg>'">
+                <img src="${v.images?.[0] || ''}" alt="${v.make} ${v.model}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22><rect fill=%22%231A1A1A%22 width=%22100%22 height=%2260%22/><text x=%2250%22 y=%2235%22 text-anchor=%22middle%22 fill=%22%238A8A8A%22 font-size=%2212%22>No Image</text></svg>'">
             </div>
             <div class="vehicle-info">
-                <div class="vehicle-name">${v.year} ${v.brand} ${v.model}</div>
+                <div class="vehicle-name">${v.year} ${v.make} ${v.model}</div>
                 <div class="vehicle-meta">
                     <span>${v.price}</span>
                     <span>${v.type?.toUpperCase() || ''}</span>
@@ -275,7 +275,7 @@ async function submitVehicle() {
         const specs = specsStr ? specsStr.split(',').map(s => s.trim()).filter(Boolean) : [];
 
         const vehicleData = {
-            brand: document.getElementById('brand').value,
+            make: document.getElementById('make').value,
             model: document.getElementById('model').value,
             year: parseInt(document.getElementById('year').value),
             price: document.getElementById('price').value,
@@ -354,7 +354,7 @@ function openEditModal(vehicleId) {
     if (!vehicle) return;
 
     document.getElementById('editVehicleId').value = vehicle.id;
-    document.getElementById('editBrand').value = vehicle.brand || '';
+    document.getElementById('editMake').value = vehicle.make || '';
     document.getElementById('editModel').value = vehicle.model || '';
     document.getElementById('editYear').value = vehicle.year || '';
     document.getElementById('editPrice').value = vehicle.price || '';
@@ -377,7 +377,7 @@ async function saveVehicle() {
     const specs = specsStr ? specsStr.split(',').map(s => s.trim()).filter(Boolean) : [];
 
     const vehicleData = {
-        brand: document.getElementById('editBrand').value,
+        make: document.getElementById('editMake').value,
         model: document.getElementById('editModel').value,
         year: parseInt(document.getElementById('editYear').value),
         price: document.getElementById('editPrice').value,
