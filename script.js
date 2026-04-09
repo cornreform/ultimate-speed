@@ -412,7 +412,7 @@ async function loadVehiclesFromFirestore() {
     if (!grid) return;
 
     try {
-        const snapshot = await db.collection('vehicles')
+        const snapshot = await db.collection('Vehicles')
             .where('active', '==', true)
             .orderBy('createdAt', 'desc')
             .get();
