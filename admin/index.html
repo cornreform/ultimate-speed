@@ -122,51 +122,51 @@
                 <form id="addVehicleForm" class="vehicle-form hidden">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="brand" class="form-label">品牌 *</label>
+                            <label for="brand" class="form-label">Make *</label>
                             <input type="text" id="brand" class="form-input" placeholder="Toyota" required>
                         </div>
                         <div class="form-group">
-                            <label for="model" class="form-label">型號 *</label>
+                            <label for="model" class="form-label">Model *</label>
                             <input type="text" id="model" class="form-input" placeholder="bZ4X" required>
                         </div>
                         <div class="form-group">
-                            <label for="year" class="form-label">年份 *</label>
+                            <label for="year" class="form-label">Year *</label>
                             <input type="number" id="year" class="form-input" placeholder="2023" min="2000" max="2030" required>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="price" class="form-label">價格 *</label>
+                            <label for="price" class="form-label">Price *</label>
                             <input type="text" id="price" class="form-input" placeholder="HK$289,000" required>
                         </div>
                         <div class="form-group">
-                            <label for="type" class="form-label">類型 *</label>
+                            <label for="type" class="form-label">Type *</label>
                             <select id="type" class="form-input" required>
-                                <option value="">選擇類型</option>
+                                <option value="">Select Type</option>
                                 <option value="suv">SUV</option>
                                 <option value="sedan">Sedan</option>
                                 <option value="sports">Sports</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="status" class="form-label">狀態 *</label>
+                            <label for="status" class="form-label">Status *</label>
                             <select id="status" class="form-input" required>
-                                <option value="new">全新 (NEW)</option>
-                                <option value="available">可預約 (AVAILABLE)</option>
-                                <option value="sold">已售 (SOLD)</option>
+                                <option value="new">New</option>
+                                <option value="available">Available</option>
+                                <option value="sold">Sold</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="specs" class="form-label">特點 (逗號分隔)</label>
+                        <label for="specs" class="form-label">Specs (comma-separated)</label>
                         <input type="text" id="specs" class="form-input" placeholder="續航510km, 四驅, 全景天窗">
                     </div>
                     <div class="form-group">
-                        <label for="description" class="form-label">描述</label>
+                        <label for="description" class="form-label">Description</label>
                         <textarea id="description" class="form-input" rows="3" placeholder="車輛詳細描述..."></textarea>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">圖片上傳 *</label>
+                        <label class="form-label">Images *</label>
                         <div class="image-upload-area" id="imageUploadArea">
                             <input type="file" id="imageFiles" multiple accept="image/*" class="file-input">
                             <div class="upload-placeholder">
@@ -223,25 +223,25 @@
                     <input type="hidden" id="editVehicleId">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="editBrand" class="form-label">品牌 *</label>
+                            <label for="editBrand" class="form-label">Make *</label>
                             <input type="text" id="editBrand" class="form-input" required>
                         </div>
                         <div class="form-group">
-                            <label for="editModel" class="form-label">型號 *</label>
+                            <label for="editModel" class="form-label">Model *</label>
                             <input type="text" id="editModel" class="form-input" required>
                         </div>
                         <div class="form-group">
-                            <label for="editYear" class="form-label">年份 *</label>
+                            <label for="editYear" class="form-label">Year *</label>
                             <input type="number" id="editYear" class="form-input" required>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="editPrice" class="form-label">價格 *</label>
+                            <label for="editPrice" class="form-label">Price *</label>
                             <input type="text" id="editPrice" class="form-input" required>
                         </div>
                         <div class="form-group">
-                            <label for="editType" class="form-label">類型 *</label>
+                            <label for="editType" class="form-label">Type *</label>
                             <select id="editType" class="form-input" required>
                                 <option value="suv">SUV</option>
                                 <option value="sedan">Sedan</option>
@@ -249,20 +249,20 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="editStatus" class="form-label">狀態 *</label>
+                            <label for="editStatus" class="form-label">Status *</label>
                             <select id="editStatus" class="form-input" required>
-                                <option value="new">全新 (NEW)</option>
-                                <option value="available">可預約 (AVAILABLE)</option>
-                                <option value="sold">已售 (SOLD)</option>
+                                <option value="new">New</option>
+                                <option value="available">Available</option>
+                                <option value="sold">Sold</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="editSpecs" class="form-label">特點 (逗號分隔)</label>
+                        <label for="editSpecs" class="form-label">Specs (comma-separated)</label>
                         <input type="text" id="editSpecs" class="form-input">
                     </div>
                     <div class="form-group">
-                        <label for="editDescription" class="form-label">描述</label>
+                        <label for="editDescription" class="form-label">Description</label>
                         <textarea id="editDescription" class="form-input" rows="3"></textarea>
                     </div>
                     <div class="form-actions">
