@@ -136,6 +136,12 @@ body {
     color: var(--off-white);
 }
 
+.form-hint {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: -4px;
+}
+
 .form-input {
     width: 100%;
     padding: var(--space-sm) var(--space-md);

@@ -161,7 +161,7 @@ function renderVehicleList() {
 }
 
 function getStatusLabel(status) {
-    const labels = { new: '全新', available: '可預約', sold: '已售' };
+    const labels = { new: '全新', available: '可預約', reserved: 'Reserved / On Hold', sold: '已售' };
     return labels[status] || status;
 }
 
@@ -279,7 +279,9 @@ async function submitVehicle() {
             model: document.getElementById('model').value,
             year: parseInt(document.getElementById('year').value),
             price: document.getElementById('price').value,
+            color: document.getElementById('color').value,
             type: document.getElementById('type').value,
+            powertrain: document.getElementById('powertrain').value,
             status: document.getElementById('status').value,
             specs: specs,
             description: document.getElementById('description').value,
@@ -357,9 +359,11 @@ function openEditModal(vehicleId) {
     document.getElementById('editMake').value = vehicle.make || '';
     document.getElementById('editModel').value = vehicle.model || '';
     document.getElementById('editYear').value = vehicle.year || '';
-    document.getElementById('editPrice').value = vehicle.price || '';
-    document.getElementById('editType').value = vehicle.type || '';
-    document.getElementById('editStatus').value = vehicle.status || '';
+        document.getElementById('editPrice').value = vehicle.price || '';
+        document.getElementById('editColor').value = vehicle.color || '';
+        document.getElementById('editType').value = vehicle.type || '';
+        document.getElementById('editPowertrain').value = vehicle.powertrain || '';
+        document.getElementById('editStatus').value = vehicle.status || '';
     document.getElementById('editSpecs').value = (vehicle.specs || []).join(', ');
     document.getElementById('editDescription').value = vehicle.description || '';
 
@@ -381,7 +385,9 @@ async function saveVehicle() {
         model: document.getElementById('editModel').value,
         year: parseInt(document.getElementById('editYear').value),
         price: document.getElementById('editPrice').value,
+        color: document.getElementById('editColor').value,
         type: document.getElementById('editType').value,
+        powertrain: document.getElementById('editPowertrain').value,
         status: document.getElementById('editStatus').value,
         specs: specs,
         description: document.getElementById('editDescription').value,
