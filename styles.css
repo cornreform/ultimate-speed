@@ -752,14 +752,59 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 }
 
 /* ================================================
-   Services section (非流程) — no arrows
+   Services section (非流程) — hide arrows & wave
    ================================================ */
-#services .service-arrow {
+#services .services-grid .service-card .service-arrow {
     display: none !important;
 }
 
 #services .services-grid::before {
     display: none !important;
+}
+
+/* ================================================
+   Process section — show arrows with animation
+   ================================================ */
+.process .services-grid .service-card .service-arrow {
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    right: -28px;
+    width: 56px;
+    height: 2px;
+    z-index: 2;
+    transform: translateY(-50%);
+    animation: arrowSlide 0.6s ease-out forwards;
+    animation-fill-mode: forwards;
+}
+
+.process .services-grid .service-card:nth-child(1) .service-arrow { animation-delay: 0.3s; }
+.process .services-grid .service-card:nth-child(2) .service-arrow { animation-delay: 0.6s; }
+.process .services-grid .service-card:nth-child(3) .service-arrow { animation-delay: 0.9s; }
+
+.process .services-grid .service-card .service-arrow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--electric-blue), var(--teal));
+    border-radius: 1px;
+    animation: wavePulse 2s ease-in-out infinite;
+}
+
+.process .services-grid .service-card .service-arrow::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: 4px;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--teal);
+    animation: wavePulse 2s ease-in-out infinite;
 }
 
 .service-card {
@@ -897,6 +942,17 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 @keyframes wavePulse {
     0%, 100% { opacity: 0.4; }
     50% { opacity: 1; }
+}
+
+@keyframes arrowSlide {
+    0% {
+        width: 0;
+        opacity: 0;
+    }
+    100% {
+        width: 56px;
+        opacity: 1;
+    }
 }
 
 /* Wave connecting line behind cards */
