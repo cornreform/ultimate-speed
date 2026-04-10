@@ -476,6 +476,8 @@
 
 .mobile .vehicle-search-wrapper {
     max-width: 100% !important;
+    padding: 0.65rem 1rem !important;
+    border-radius: 50px !important;
 }
 
 .mobile .vehicle-card.hidden-initial {
