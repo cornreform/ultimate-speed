@@ -76,7 +76,7 @@ Success:            #00D4AA (成功狀態)
 2. Hero Section (100vh)
    - Manim 動畫背景 (柔和幾何 + 電光/Teal 光線)
    - Headline: 超越平凡
-   - Subheadline: 日本頂級電動車，極致進口體驗
+   - Subheadline: 專業搜羅頂級電動車，英國、澳洲、南非、日本四地直送
    - CTA: 探索車款
 
 3. Vehicle Showcase (車款專區)
