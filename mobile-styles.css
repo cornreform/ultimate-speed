@@ -26,9 +26,21 @@
     --space-xl: 2rem;
     --space-2xl: 3rem;
     --space-3xl: 4rem;
+    --font-heading: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --font-body: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", monospace;
     --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --transition-base: 0.25s ease;
+    --transition-slow: 0.4s ease;
+}
+
+/* Prevent horizontal overflow */
+.mobile html,
+.mobile body {
+    overflow-x: hidden !important;
 }
 
 /* ================================================
@@ -434,6 +446,60 @@
 
 .mobile .vehicle-price {
     font-size: 1rem !important;
+}
+
+/* Mobile toggle button */
+.mobile .vehicle-toggle-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 1.5rem !important;
+}
+
+.mobile .vehicle-toggle-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    padding: 0.75rem 1.5rem !important;
+    background: transparent !important;
+    border: 1px solid var(--border) !important;
+    color: var(--electric-blue) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    border-radius: var(--radius-md) !important;
+    cursor: pointer !important;
+    transition: all var(--transition-base) !important;
+    width: auto !important;
+}
+
+.mobile .vehicle-toggle-btn:hover {
+    background: var(--electric-glow) !important;
+    border-color: var(--electric-blue) !important;
+}
+
+.mobile .vehicle-toggle-btn .toggle-icon {
+    transition: transform 0.3s ease !important;
+}
+
+.mobile .vehicle-toggle-btn.expanded .toggle-icon {
+    transform: rotate(180deg) !important;
+}
+
+.mobile .vehicle-toggle-btn.expanded .toggle-text {
+    display: none !important;
+}
+
+.mobile .vehicle-toggle-btn .toggle-expand-text {
+    display: none !important;
+}
+
+.mobile .vehicle-toggle-btn.expanded .toggle-expand-text {
+    display: inline !important;
+}
+
+/* Hide cards beyond initial 6 on mobile */
+.mobile .vehicle-card.hidden-initial {
+    display: none !important;
 }
 
 /* ================================================
