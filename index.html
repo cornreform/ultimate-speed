@@ -131,6 +131,15 @@
             <div class="vehicle-grid" id="vehicleGrid">
                 <!-- Vehicle cards will be injected by JS -->
             </div>
+            <div class="vehicle-toggle-wrapper" id="vehicleToggleWrapper" style="display:none;">
+                <button class="vehicle-toggle-btn" id="vehicleToggleBtn">
+                    <span class="toggle-text" id="toggleText">查看更多精選車款</span>
+                    <span class="toggle-expand-text" id="toggleExpandText"></span>
+                    <svg class="toggle-icon" id="toggleIcon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M5 8l5 5 5-5"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </section>
 
@@ -144,6 +153,7 @@
             </div>
             <div class="services-grid">
                 <div class="service-card animate-on-scroll" data-step="01">
+                    <div class="service-step-num">01</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M28 6L6 17v18c0 12 9.5 17 22 25 12.5-8 22-13 22-25V17L28 6z"/>
@@ -155,6 +165,7 @@
                     <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="02">
+                    <div class="service-step-num">02</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <circle cx="28" cy="28" r="22"/>
@@ -167,6 +178,7 @@
                     <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="03">
+                    <div class="service-step-num">03</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <rect x="8" y="8" width="40" height="40" rx="6"/>
@@ -179,6 +191,7 @@
                     <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="04">
+                    <div class="service-step-num">04</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M44 28c0 9.9-8.1 18-18 18S8 37.9 8 28s8.1-18 18-18"/>
@@ -191,6 +204,7 @@
                     <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="05">
+                    <div class="service-step-num">05</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M8 42h40M14 42V24l14-10 14 10v18"/>
@@ -300,6 +314,7 @@
             </div>
             <div class="services-grid">
                 <div class="service-card animate-on-scroll" data-step="01">
+                    <div class="service-step-num">01</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M28 8v12M16 20h24"/>
@@ -309,8 +324,10 @@
                     </div>
                     <h3 class="service-title">聯絡查詢</h3>
                     <p class="service-description">聯絡我們，講解您的需求及心儀車款。我們提供英國、澳洲、南非、日本四地代購服務。</p>
+                    <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="02">
+                    <div class="service-step-num">02</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <circle cx="28" cy="28" r="22"/>
@@ -320,8 +337,10 @@
                     </div>
                     <h3 class="service-title">專業評估</h3>
                     <p class="service-description">專業團隊分析進口可行性、法規合規性及成本效益，提供詳細費用報告。</p>
+                    <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="03">
+                    <div class="service-step-num">03</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <rect x="8" y="8" width="40" height="40" rx="6"/>
@@ -331,8 +350,10 @@
                     </div>
                     <h3 class="service-title">代理申請</h3>
                     <p class="service-description">代辦所有進口程序、運輸及文件審批，全程無需您操心任何細節。</p>
+                    <div class="service-arrow"></div>
                 </div>
                 <div class="service-card animate-on-scroll" data-step="04">
+                    <div class="service-step-num">04</div>
                     <div class="service-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M8 42h40M14 42V24l14-10 14 10v18"/>

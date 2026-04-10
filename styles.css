@@ -1649,6 +1649,59 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     color: var(--electric-blue);
 }
 
+/* Vehicle Toggle Button */
+.vehicle-toggle-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.vehicle-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--electric-blue);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.vehicle-toggle-btn:hover {
+    background: var(--electric-glow);
+    border-color: var(--electric-blue);
+}
+
+.vehicle-toggle-btn .toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.vehicle-toggle-btn.expanded .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.vehicle-toggle-btn.expanded .toggle-text {
+    display: none;
+}
+
+.vehicle-toggle-btn .toggle-expand-text {
+    display: none;
+}
+
+.vehicle-toggle-btn.expanded .toggle-expand-text {
+    display: inline;
+}
+
+/* Hide cards beyond initial 6 */
+.vehicle-card.hidden-initial {
+    display: none;
+}
+
 /* ================================================
    Scroll Animations
    ================================================ */
