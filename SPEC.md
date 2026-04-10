@@ -366,12 +366,14 @@ vehicles/{vehicleId}
   - model: string
   - year: number
   - price: string
-  - type: 'suv' | 'sedan' | 'sports'
+  - type: 'suv' | 'sedan' | 'sports' | 'mpv' | 'lightgoods'
   - specs: string[]
   - images: string[] (Storage URLs)
   - status: 'available' | 'new' | 'sold'
   - createdAt: timestamp
   - updatedAt: timestamp
+  - createdBy: string (user email)
+  - updatedBy: string (user email)
 
 config/colleagues
   - list: [{name: string, phone: string}]

@@ -288,7 +288,9 @@ async function submitVehicle() {
             images: imageUrls,
             active: true,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            createdBy: auth.currentUser ? auth.currentUser.email : 'system',
+            updatedBy: auth.currentUser ? auth.currentUser.email : 'system'
         };
 
         // Add to Firestore
@@ -391,7 +393,8 @@ async function saveVehicle() {
         status: document.getElementById('editStatus').value,
         specs: specs,
         description: document.getElementById('editDescription').value,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedBy: auth.currentUser ? auth.currentUser.email : 'system'
     };
 
     try {
