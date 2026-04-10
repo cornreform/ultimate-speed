@@ -368,7 +368,7 @@ vehicles/{vehicleId}
   - price: string
   - type: 'suv' | 'sedan' | 'sports' | 'mpv' | 'lightgoods'
   - specs: string[]
-  - images: string[] (Storage URLs)
+  - images: string[] (imgBB URLs - public, for Facebook/website sharing)
   - status: 'available' | 'new' | 'sold'
   - createdAt: timestamp
   - updatedAt: timestamp

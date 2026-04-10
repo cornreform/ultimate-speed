@@ -316,18 +316,42 @@ async function submitVehicle() {
 async function uploadImages() {
     if (selectedImages.length === 0) return [];
 
+    const IMGBB_API_KEY = '193460a1e84d6f73512c2c83c6aeb160';
     const urls = [];
 
     for (const file of selectedImages) {
-        const filename = `${Date.now()}_${file.name}`;
-        const ref = storage.ref(`vehicles/${filename}`);
+        // Convert file to base64
+        const base64 = await fileToBase64(file);
 
-        await ref.put(file);
-        const url = await ref.getDownloadURL();
-        urls.push(url);
+        // Upload to imgBB
+        const formData = new FormData();
+        formData.append('key', IMGBB_API_KEY);
+        formData.append('image', base64);
+        formData.append('name', `${Date.now()}_${file.name}`);
+
+        const response = await fetch('https://api.imgbb.com/1/upload', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        if (data.data && data.data.url) {
+            urls.push(data.data.url);
+        } else {
+            console.error('imgBB upload failed:', data);
+        }
     }
 
     return urls;
+}
+
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
 }
 
 // ================================================
