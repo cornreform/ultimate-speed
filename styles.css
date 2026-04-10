@@ -746,9 +746,69 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     margin: 0 auto;
 }
 
-/* Last card in 4-col grid — hide right arrow */
-.process .services-grid .service-card:last-child .service-arrow {
-    display: none;
+/* Sequential card entrance animation for Process section */
+.process .services-grid .service-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardFlowIn 0.7s ease-out forwards;
+}
+
+.process .services-grid .service-card:nth-child(1) { animation-delay: 0.1s; }
+.process .services-grid .service-card:nth-child(2) { animation-delay: 0.6s; }
+.process .services-grid .service-card:nth-child(3) { animation-delay: 1.1s; }
+.process .services-grid .service-card:nth-child(4) { animation-delay: 1.6s; }
+
+@keyframes cardFlowIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sequential step number glow pulse — shows order/flow */
+.process .services-grid .service-card .service-step-num {
+    animation: stepNumPulse 2.5s ease-in-out infinite;
+}
+
+.process .services-grid .service-card:nth-child(1) .service-step-num { animation-delay: 0.0s; }
+.process .services-grid .service-card:nth-child(2) .service-step-num { animation-delay: 0.8s; }
+.process .services-grid .service-card:nth-child(3) .service-step-num { animation-delay: 1.6s; }
+.process .services-grid .service-card:nth-child(4) .service-step-num { animation-delay: 2.4s; }
+
+@keyframes stepNumPulse {
+    0%, 100% {
+        color: rgba(0, 168, 224, 0.08);
+        text-shadow: 0 0 40px rgba(0, 168, 224, 0.3);
+    }
+    50% {
+        color: rgba(0, 168, 224, 0.25);
+        text-shadow: 0 0 60px rgba(0, 168, 224, 0.7), 0 0 100px rgba(0, 212, 170, 0.4);
+    }
+}
+
+/* Sequential icon glow pulse */
+.process .services-grid .service-card .service-icon {
+    animation: iconGlowPulse 2.5s ease-in-out infinite;
+}
+
+.process .services-grid .service-card:nth-child(1) .service-icon { animation-delay: 0.0s; }
+.process .services-grid .service-card:nth-child(2) .service-icon { animation-delay: 0.8s; }
+.process .services-grid .service-card:nth-child(3) .service-icon { animation-delay: 1.6s; }
+.process .services-grid .service-card:nth-child(4) .service-icon { animation-delay: 2.4s; }
+
+@keyframes iconGlowPulse {
+    0%, 100% {
+        box-shadow: none;
+        background: linear-gradient(135deg, rgba(0, 168, 224, 0.15) 0%, rgba(0, 212, 170, 0.08) 100%);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(0, 168, 224, 0.5), 0 0 80px rgba(0, 212, 170, 0.2);
+        background: linear-gradient(135deg, rgba(0, 168, 224, 0.3) 0%, rgba(0, 212, 170, 0.15) 100%);
+    }
 }
 
 /* ================================================
@@ -778,9 +838,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     animation-fill-mode: forwards;
 }
 
-.process .services-grid .service-card:nth-child(1) .service-arrow { animation-delay: 0.3s; }
-.process .services-grid .service-card:nth-child(2) .service-arrow { animation-delay: 0.6s; }
-.process .services-grid .service-card:nth-child(3) .service-arrow { animation-delay: 0.9s; }
+.process .services-grid .service-card:nth-child(1) .service-arrow { animation-delay: 1.0s; }
+.process .services-grid .service-card:nth-child(2) .service-arrow { animation-delay: 1.5s; }
+.process .services-grid .service-card:nth-child(3) .service-arrow { animation-delay: 2.0s; }
 
 .process .services-grid .service-card .service-arrow::before {
     content: '';
