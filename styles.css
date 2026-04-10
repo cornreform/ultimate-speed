@@ -751,6 +751,17 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     display: none;
 }
 
+/* ================================================
+   Services section (非流程) — no arrows
+   ================================================ */
+#services .service-arrow {
+    display: none !important;
+}
+
+#services .services-grid::before {
+    display: none !important;
+}
+
 .service-card {
     position: relative;
     background: var(--bg-surface);
