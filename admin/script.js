@@ -195,12 +195,12 @@ function initImageUpload() {
 }
 
 function handleFiles(files) {
-    const maxFiles = 5;
+    const maxFiles = 10;
     const maxSize = 5 * 1024 * 1024; // 5MB
 
     for (const file of files) {
         if (selectedImages.length >= maxFiles) {
-            alert('最多只能上傳 5 張圖片');
+            alert('最多只能上傳 10 張圖片');
             break;
         }
 
