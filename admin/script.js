@@ -18,6 +18,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ================================================
+// Activity Log
+// ================================================
+
+async function logActivity(action, details) {
+    try {
+        await db.collection('logs').add({
+            action: action,
+            details: details,
+            user: auth.currentUser ? auth.currentUser.email : 'system',
+            uid: auth.currentUser ? auth.currentUser.uid : null,
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+    } catch (error) {
+        console.error('Error logging activity:', error);
+    }
+}
+
+// ================================================
 // Authentication
 // ================================================
 
@@ -35,9 +53,21 @@ function initAuth() {
             loginPage.classList.add('hidden');
             dashboard.classList.remove('hidden');
             loadVehicles();
+            logActivity('login', { email: user.email });
         } else {
             loginPage.classList.remove('hidden');
             dashboard.classList.add('hidden');
+            vehicles = [];
+            renderVehicles();
+        }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', async () => {
+        const user = auth.currentUser;
+        await auth.signOut();
+        if (user) {
+            logActivity('logout', { email: user.email });
         }
     });
 
@@ -61,11 +91,6 @@ function initAuth() {
             loginBtn.classList.remove('loading');
             loginBtn.disabled = false;
         }
-    });
-
-    // Logout
-    logoutBtn.addEventListener('click', async () => {
-        await auth.signOut();
     });
 }
 
@@ -298,7 +323,15 @@ async function submitVehicle() {
         };
 
         // Add to Firestore
-        await db.collection('vehicles').add(vehicleData);
+        const docRef = await db.collection('vehicles').add(vehicleData);
+
+        // Log activity
+        logActivity('add_vehicle', {
+            vehicleId: docRef.id,
+            make: vehicleData.make,
+            model: vehicleData.model,
+            year: vehicleData.year
+        });
 
         // Reset form
         document.getElementById('addVehicleForm').reset();
@@ -446,6 +479,15 @@ async function saveVehicle() {
 
     try {
         await db.collection('vehicles').doc(vehicleId).update(vehicleData);
+
+        // Log activity
+        logActivity('edit_vehicle', {
+            vehicleId: vehicleId,
+            make: vehicleData.make,
+            model: vehicleData.model,
+            year: vehicleData.year
+        });
+
         closeEditModal();
         loadVehicles();
     } catch (error) {
@@ -462,7 +504,20 @@ async function deleteVehicle(vehicleId) {
     if (!confirm('確定要刪除這輛車嗎？')) return;
 
     try {
+        // Get vehicle info before deleting for the log
+        const vehicleDoc = await db.collection('vehicles').doc(vehicleId).get();
+        const vehicleData = vehicleDoc.data();
+
         await db.collection('vehicles').doc(vehicleId).delete();
+
+        // Log activity
+        logActivity('delete_vehicle', {
+            vehicleId: vehicleId,
+            make: vehicleData ? vehicleData.make : 'unknown',
+            model: vehicleData ? vehicleData.model : 'unknown',
+            year: vehicleData ? vehicleData.year : 'unknown'
+        });
+
         loadVehicles();
     } catch (error) {
         console.error('Error deleting vehicle:', error);
