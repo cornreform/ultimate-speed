@@ -751,15 +751,17 @@ function renderVehicleGrid(vehicles) {
     if (toggleBtn) {
         toggleBtn.onclick = () => {
             isExpanded = !isExpanded;
-            cards.forEach((card, i) => {
+            // Always query fresh cards from DOM (avoids stale reference after search/render)
+            grid.querySelectorAll('.vehicle-card').forEach((card, i) => {
                 if (i >= INITIAL_VISIBLE) {
                     card.classList.toggle('hidden-initial', !isExpanded);
                 }
             });
+            const total = grid.querySelectorAll('.vehicle-card').length;
             toggleBtn.classList.toggle('expanded', isExpanded);
             toggleBtn.querySelector('.toggle-text').textContent = isExpanded
                 ? `收回（顯示先 ${INITIAL_VISIBLE} 部）`
-                : `查看更多精選車款（${cards.length - INITIAL_VISIBLE}部）`;
+                : `查看更多精選車款（${total - INITIAL_VISIBLE}部）`;
         };
     }
 
