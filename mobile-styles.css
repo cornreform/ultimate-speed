@@ -474,6 +474,14 @@
     gap: 1.25rem !important;
 }
 
+.mobile .vehicle-search-wrapper {
+    max-width: 100% !important;
+}
+
+.mobile .vehicle-card.hidden-initial {
+    display: none !important;
+}
+
 .mobile .vehicle-card {
     padding: 1.25rem !important;
 }

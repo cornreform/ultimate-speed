@@ -69,6 +69,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--nav-height);
+    overflow-x: hidden;
 }
 
 body {
@@ -610,6 +611,66 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: var(--space-xl);
+}
+
+/* Vehicle Search */
+.vehicle-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+}
+
+.vehicle-search-wrapper .search-icon {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.vehicle-search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    min-width: 0;
+}
+
+.vehicle-search-input::placeholder {
+    color: var(--muted);
+}
+
+.search-clear-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: color 0.2s;
+}
+
+.search-clear-btn:hover {
+    color: var(--white);
+}
+
+.search-no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
 }
 
 .vehicle-card {

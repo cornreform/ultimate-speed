@@ -653,12 +653,68 @@ function getSampleVehicles() {
     ];
 }
 
+// Search functionality
+const searchInput = document.getElementById('vehicleSearchInput');
+const clearBtn = document.getElementById('searchClearBtn');
+if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        clearBtn.style.display = query ? 'flex' : 'none';
+        filterBySearch(query);
+    });
+}
+if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        filterBySearch('');
+    });
+}
+
+function filterBySearch(query) {
+    const cards = document.querySelectorAll('#vehicleGrid .vehicle-card');
+    let visibleCount = 0;
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const match = !query || text.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+    });
+    // Hide toggle when searching
+    const toggleWrapper = document.getElementById('vehicleToggleWrapper');
+    if (toggleWrapper) {
+        toggleWrapper.style.display = query ? 'none' : '';
+    }
+    // Show no results message
+    let noResults = document.getElementById('searchNoResults');
+    if (visibleCount === 0 && query) {
+        if (!noResults) {
+            noResults = document.createElement('div');
+            noResults.id = 'searchNoResults';
+            noResults.className = 'search-no-results';
+            noResults.textContent = '未找到符合的車款，請嘗試其他關鍵字';
+            document.getElementById('vehicleGrid').after(noResults);
+        }
+        noResults.style.display = '';
+    } else if (noResults) {
+        noResults.style.display = 'none';
+    }
+}
+
 function renderVehicleGrid(vehicles) {
     const grid = document.getElementById('vehicleGrid');
     if (!grid) return;
 
+    // Clear search
+    const searchInput = document.getElementById('vehicleSearchInput');
+    if (searchInput) searchInput.value = '';
+    const clearBtn = document.getElementById('searchClearBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
+    const noResults = document.getElementById('searchNoResults');
+    if (noResults) noResults.style.display = 'none';
+
     grid.innerHTML = vehicles.map((v, i) => `
-        <div class="vehicle-card animate-on-scroll" data-id="${v.id}" style="transition-delay: ${i * 100}ms">
+        <div class="vehicle-card animate-on-scroll" data-id="${v.id}" data-type="${v.type || ''}" style="transition-delay: ${i * 100}ms">
             <div class="vehicle-image">
                 <img src="${v.images?.[0] || v.image || ''}" alt="${v.make} ${v.model}" loading="lazy">
                 ${v.badge ? `<span class="vehicle-badge ${v.status === 'sold' ? 'sold' : ''}">${v.badge}</span>` : ''}
@@ -672,6 +728,40 @@ function renderVehicleGrid(vehicles) {
             </div>
         </div>
     `).join('');
+
+    // Collapsible: show only INITIAL_VISIBLE, show toggle if more
+    const INITIAL_VISIBLE = 6;
+    const cards = grid.querySelectorAll('.vehicle-card');
+    const toggleWrapper = document.getElementById('vehicleToggleWrapper');
+    const toggleBtn = document.getElementById('vehicleToggleBtn');
+    let isExpanded = false;
+
+    if (toggleWrapper && cards.length > INITIAL_VISIBLE) {
+        toggleWrapper.style.display = 'flex';
+        cards.forEach((card, i) => {
+            card.classList.toggle('hidden-initial', i >= INITIAL_VISIBLE);
+        });
+        toggleBtn.classList.remove('expanded');
+        toggleBtn.querySelector('.toggle-text').textContent = `查看更多精選車款（${cards.length - INITIAL_VISIBLE}部）`;
+    } else if (toggleWrapper) {
+        toggleWrapper.style.display = 'none';
+        cards.forEach(card => card.classList.remove('hidden-initial'));
+    }
+
+    if (toggleBtn) {
+        toggleBtn.onclick = () => {
+            isExpanded = !isExpanded;
+            cards.forEach((card, i) => {
+                if (i >= INITIAL_VISIBLE) {
+                    card.classList.toggle('hidden-initial', !isExpanded);
+                }
+            });
+            toggleBtn.classList.toggle('expanded', isExpanded);
+            toggleBtn.querySelector('.toggle-text').textContent = isExpanded
+                ? `收回（顯示先 ${INITIAL_VISIBLE} 部）`
+                : `查看更多精選車款（${cards.length - INITIAL_VISIBLE}部）`;
+        };
+    }
 
     // Attach click handlers
     grid.querySelectorAll('.vehicle-card').forEach(card => {
