@@ -144,6 +144,7 @@ function renderVehicleList() {
                 </div>
             </div>
             <div class="vehicle-actions">
+                <button class="btn-share share-btn" data-id="${v.id}">分享</button>
                 <button class="btn-secondary edit-btn" data-id="${v.id}">編輯</button>
                 <button class="btn-danger delete-btn" data-id="${v.id}">刪除</button>
             </div>
@@ -151,6 +152,9 @@ function renderVehicleList() {
     `).join('');
 
     // Attach handlers
+    list.querySelectorAll('.share-btn').forEach(btn => {
+        btn.addEventListener('click', () => shareVehicle(btn.dataset.id));
+    });
     list.querySelectorAll('.edit-btn').forEach(btn => {
         btn.addEventListener('click', () => openEditModal(btn.dataset.id));
     });
@@ -374,6 +378,25 @@ function initEditModal() {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         await saveVehicle();
+    });
+}
+
+function shareVehicle(vehicleId) {
+    const url = `https://www.ultimate-speed.hk/vehicle.html?id=${vehicleId}`;
+    navigator.clipboard.writeText(url).then(() => {
+        // Show toast notification
+        const toast = document.createElement('div');
+        toast.className = 'share-toast';
+        toast.textContent = '分享連結已複製！';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2000);
+    }).catch(() => {
+        // Fallback for older browsers
+        prompt('複製以下分享連結：', url);
     });
 }
 

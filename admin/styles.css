@@ -225,6 +225,35 @@ select.form-input {
     background: #e63946;
 }
 
+.btn-share {
+    background: linear-gradient(135deg, #00A8E0, #00D4AA);
+    color: #fff;
+    border: none;
+}
+
+.btn-share:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.share-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, #00A8E0, #00D4AA);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+}
+
+.share-toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
 .btn-primary.loading .btn-text,
 .btn-secondary.loading .btn-text {
     display: none;
