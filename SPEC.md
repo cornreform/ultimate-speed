@@ -80,14 +80,17 @@ Success:            #00D4AA (成功狀態)
    - CTA: 探索車款
 
 3. Vehicle Showcase (車款專區)
-   - Filter tabs: 全部 / SUV / 轎車 / 跑車
+   - Filter tabs: 全部 / SUV / 轎車 / 跑車 / MPV / 輕型貨車
+   - Tagline: 超越平凡，品質保證
    - Grid: 2x3 vehicle cards
    - 每 card: 主圖、型號名、年份、價格、specs 亮點
 
 4. Services Section (服務專區)
-   - 4 service pillars in 2x2 grid
-   - 每個: 幾何線條 icon (SVG) + 標題 + 描述
-   - 背景: 微妙的 #141414 → #0D0D0D 漸層
+   - 5 service cards in horizontal row (responsive: 3→2→1 col)
+   - 每 card: 大型 step number (01-05) 背景浮水印 + 96px icon + 粗標題 + 描述
+   - 背景: radial gradient glow (藍/綠色)
+   - Card hover: 上浮 + 底部漸變閃光條 + icon glow
+   - 底部: 藍→綠漸變線 (hover時顯示)
 
 5. Stats Section (數據展示)
    - 3 key numbers with counting animation

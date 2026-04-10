@@ -710,55 +710,157 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
 }
 
+/* ================================================
+   Services Section — Big Upgrade
+   ================================================ */
+
+.services {
+    position: relative;
+    overflow: hidden;
+}
+
+.services-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse at center, rgba(0, 168, 224, 0.12) 0%, rgba(0, 212, 170, 0.06) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--space-xl);
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-lg);
+    position: relative;
+    z-index: 1;
 }
 
 .service-card {
+    position: relative;
     background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-2xl);
+    border: 1px solid rgba(0, 168, 224, 0.2);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl) var(--space-lg);
+    padding-top: calc(var(--space-2xl) + 20px);
     text-align: center;
-    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+    overflow: hidden;
 }
 
+/* Bottom gradient shine */
+.service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--electric-blue), var(--electric-green));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hover — glow + lift + bottom bar */
 .service-card:hover {
-    border-color: var(--electric-blue);
-    box-shadow: 0 4px 24px var(--electric-glow);
+    border-color: rgba(0, 168, 224, 0.5);
+    box-shadow: 0 8px 40px rgba(0, 168, 224, 0.2), 0 0 60px rgba(0, 212, 170, 0.08);
+    transform: translateY(-4px);
 }
 
+.service-card:hover::after {
+    opacity: 1;
+}
+
+/* Step number — big background number */
+.service-step-num {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(0, 168, 224, 0.06);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+/* Icon — bigger + glowing */
 .service-icon {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 80px;
-    height: 80px;
+    width: 96px;
+    height: 96px;
     margin-bottom: var(--space-lg);
     color: var(--electric-blue);
-    background: var(--electric-glow);
-    border-radius: 50%;
-    transition: box-shadow var(--transition-base);
+    background: linear-gradient(135deg, rgba(0, 168, 224, 0.15) 0%, rgba(0, 212, 170, 0.08) 100%);
+    border: 1px solid rgba(0, 168, 224, 0.3);
+    border-radius: 24px;
+    transition: box-shadow 0.4s ease, background 0.4s ease;
 }
 
 .service-card:hover .service-icon {
-    box-shadow: 0 0 32px var(--electric-glow);
+    box-shadow: 0 0 32px rgba(0, 168, 224, 0.4), 0 0 64px rgba(0, 212, 170, 0.15);
+    background: linear-gradient(135deg, rgba(0, 168, 224, 0.25) 0%, rgba(0, 212, 170, 0.12) 100%);
 }
 
+/* Title — larger + bolder */
 .service-title {
+    position: relative;
+    z-index: 1;
     font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.4rem;
+    font-weight: 700;
     color: var(--white);
     margin-bottom: var(--space-md);
+    letter-spacing: -0.01em;
 }
 
 .service-description {
-    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+    font-size: 0.9rem;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.75;
+}
+
+/* Arrow connector between cards */
+.service-arrow {
+    display: none;
+}
+
+/* Responsive — 5-col to 3-col to 2-col to 1-col */
+@media (max-width: 1200px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .service-step-num {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-card {
+        padding: var(--space-xl) var(--space-lg);
+    }
 }
 
 /* ================================================
