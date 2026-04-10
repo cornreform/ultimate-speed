@@ -827,43 +827,45 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     }
 }
 
-/* Sequential step number glow pulse — synced with icon */
+/* Sequential step number glow — light up once on entrance, then stay lit */
 .process .services-grid .service-card .service-step-num {
-    animation: stepNumPulse 3s ease-in-out infinite;
+    animation: stepNumIn 0.6s ease-out forwards;
+    animation-fill-mode: forwards;
 }
 
-.process .services-grid .service-card:nth-child(1) .service-step-num { animation-delay: 0.0s; }
-.process .services-grid .service-card:nth-child(2) .service-step-num { animation-delay: 1.0s; }
-.process .services-grid .service-card:nth-child(3) .service-step-num { animation-delay: 2.0s; }
-.process .services-grid .service-card:nth-child(4) .service-step-num { animation-delay: 3.0s; }
+.process .services-grid .service-card:nth-child(1) .service-step-num { animation-delay: 0.1s; }
+.process .services-grid .service-card:nth-child(2) .service-step-num { animation-delay: 0.7s; }
+.process .services-grid .service-card:nth-child(3) .service-step-num { animation-delay: 1.3s; }
+.process .services-grid .service-card:nth-child(4) .service-step-num { animation-delay: 1.9s; }
 
-@keyframes stepNumPulse {
-    0%, 100% {
+@keyframes stepNumIn {
+    0% {
         color: rgba(0, 168, 224, 0.06);
         text-shadow: 0 0 40px rgba(0, 168, 224, 0.3);
     }
-    50% {
+    100% {
         color: rgba(0, 168, 224, 0.3);
         text-shadow: 0 0 80px rgba(0, 168, 224, 0.9), 0 0 120px rgba(0, 212, 170, 0.5);
     }
 }
 
-/* Sequential icon glow pulse — same timing as step number */
+/* Sequential icon glow pulse — light up once on entrance, then stay lit */
 .process .services-grid .service-card .service-icon {
-    animation: iconGlowPulse 3s ease-in-out infinite;
+    animation: iconGlowIn 0.6s ease-out forwards;
+    animation-fill-mode: forwards;
 }
 
-.process .services-grid .service-card:nth-child(1) .service-icon { animation-delay: 0.0s; }
-.process .services-grid .service-card:nth-child(2) .service-icon { animation-delay: 1.0s; }
-.process .services-grid .service-card:nth-child(3) .service-icon { animation-delay: 2.0s; }
-.process .services-grid .service-card:nth-child(4) .service-icon { animation-delay: 3.0s; }
+.process .services-grid .service-card:nth-child(1) .service-icon { animation-delay: 0.1s; }
+.process .services-grid .service-card:nth-child(2) .service-icon { animation-delay: 0.7s; }
+.process .services-grid .service-card:nth-child(3) .service-icon { animation-delay: 1.3s; }
+.process .services-grid .service-card:nth-child(4) .service-icon { animation-delay: 1.9s; }
 
-@keyframes iconGlowPulse {
-    0%, 100% {
+@keyframes iconGlowIn {
+    0% {
         box-shadow: none;
         background: linear-gradient(135deg, rgba(0, 168, 224, 0.15) 0%, rgba(0, 212, 170, 0.08) 100%);
     }
-    50% {
+    100% {
         box-shadow: 0 0 50px rgba(0, 168, 224, 0.7), 0 0 100px rgba(0, 212, 170, 0.3);
         background: linear-gradient(135deg, rgba(0, 168, 224, 0.35) 0%, rgba(0, 212, 170, 0.2) 100%);
     }
