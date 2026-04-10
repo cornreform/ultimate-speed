@@ -739,6 +739,18 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     z-index: 1;
 }
 
+/* 4-column layout for Process section */
+.process .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Last card in 4-col grid — hide right arrow */
+.process .services-grid .service-card:last-child .service-arrow {
+    display: none;
+}
+
 .service-card {
     position: relative;
     background: var(--bg-surface);
@@ -903,11 +915,18 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     .services-grid {
         grid-template-columns: repeat(3, 1fr);
     }
+    .process .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 768px) {
     .services-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .process .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 600px;
     }
     .service-step-num {
         font-size: 3.5rem;
@@ -916,6 +935,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 @media (max-width: 480px) {
     .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .process .services-grid {
         grid-template-columns: 1fr;
     }
     .service-card {
