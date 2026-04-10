@@ -142,7 +142,7 @@ function initVehicleGrid() {
             type: 'suv',
             specs: ['續航480km', 'e-4ORCE', 'ProPILOT'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-16146444772-0b3e9b56f5b3?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
         },
         {
             id: 'VEH-004',
@@ -164,7 +164,7 @@ function initVehicleGrid() {
             type: 'suv',
             specs: ['續航430km', '自動駕駛', '15"顯示屏'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-16146444772-0b3e9b56f5b3?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
         },
         {
             id: 'VEH-006',
@@ -208,7 +208,7 @@ function initVehicleGrid() {
             type: 'mpv',
             specs: ['續航450km', 'AMG Line', 'Burmester音響'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-16146444772-0b3e9b56f5b3?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
         },
         {
             id: 'VEH-010',
@@ -607,7 +607,7 @@ function getSampleVehicles() {
             type: 'suv',
             specs: ['續航480km', 'e-4ORCE', 'ProPILOT'],
             badge: null,
-            images: ['https://images.unsplash.com/photo-16146444772-0b3e9b56f5b3?w=800&q=80'],
+            images: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'],
             status: 'available',
             description: 'Nissan Ariya 結合時尚轎跑車設計與實用 SUV 空間，e-4ORCE 四驅技術提供卓越穩定性。'
         },
@@ -633,7 +633,7 @@ function getSampleVehicles() {
             type: 'sedan',
             specs: ['續航256km', '對開門', 'eco內飾'],
             badge: null,
-            images: ['https://images.unsplash.com/photo-1612825173281-9a193378527e?w=800&q=80'],
+            images: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'],
             status: 'available',
             description: 'Mazda MX-30 採用獨特的對開式車門設計，eco 環保內飾物料，續航 256km。'
         },
