@@ -2147,6 +2147,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .booking-left {
     flex: 1;
     min-width: 0;
+    overflow: hidden;
 }
 
 .booking-right {
@@ -2162,6 +2163,11 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     object-fit: cover;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
+}
+
+.booking-right img[src=""],
+.booking-right img:not([src]) {
+    display: none;
 }
 
 .booking-title {

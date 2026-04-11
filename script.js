@@ -918,7 +918,9 @@ async function openBookingModal() {
 
     // Set vehicle image in booking modal
     const vehicleImg = currentVehicle.images?.[0] || currentVehicle.image || '';
-    document.getElementById('bookingVehicleImage').src = vehicleImg;
+    const imgEl = document.getElementById('bookingVehicleImage');
+    imgEl.src = vehicleImg;
+    imgEl.style.display = vehicleImg ? 'block' : 'none';
 
     // Reset selections
     selectedDate = null;
