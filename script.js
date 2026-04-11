@@ -222,7 +222,7 @@ function initVehicleGrid() {
             type: 'suv',
             specs: ['續航560km', '雙摩打四驅', 'Falcon Wing'],
             badge: 'NEW',
-            image: 'https://images.unsplash.com/photo-1560958089-a1f29c3a419d?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80'
         },
         {
             id: 'VEH-008',
@@ -233,7 +233,7 @@ function initVehicleGrid() {
             type: 'suv',
             specs: ['續航480km', 'AIR BODY CONTROL', 'MBUX'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-1617531653332-bd46c16f9d5c?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80'
         },
         {
             id: 'VEH-009',
@@ -244,7 +244,7 @@ function initVehicleGrid() {
             type: 'mpv',
             specs: ['續航400km', '七座', '圓角復古'],
             badge: 'NEW',
-            image: 'https://images.unsplash.com/photo-1609521267173-33dee0736a8f?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80'
         },
         {
             id: 'VEH-010',
@@ -255,7 +255,7 @@ function initVehicleGrid() {
             type: 'mpv',
             specs: ['續航540km', '六座旋轉', '三排SUV'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-1633695028498-d7bd6c96497f?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80'
         },
         {
             id: 'VEH-011',
@@ -660,7 +660,7 @@ function getSampleVehicles() {
             type: 'suv',
             specs: ['續航560km', '雙摩打四驅', 'Falcon Wing'],
             badge: 'NEW',
-            images: ['https://images.unsplash.com/photo-1560958089-a1f29c3a419d?w=800&q=80'],
+            images: ['https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80'],
             status: 'new',
             description: 'Tesla Model X 標配 Falcon Wing 車門，續航 560km，雙摩打四驅，鷹翼門設計極具未來感。'
         },
@@ -673,7 +673,7 @@ function getSampleVehicles() {
             type: 'suv',
             specs: ['續航480km', 'AIR BODY CONTROL', 'MBUX'],
             badge: null,
-            images: ['https://images.unsplash.com/photo-1617531653332-bd46c16f9d5c?w=800&q=80'],
+            images: ['https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80'],
             status: 'available',
             description: 'Mercedes-Benz EQE SUV 採用純電 EVA2 平台，AIR BODY CONTROL 氣壓懸掛，MBUX Hyperscreen 大面積屏幕。'
         },
@@ -686,7 +686,7 @@ function getSampleVehicles() {
             type: 'mpv',
             specs: ['續航400km', '七座', '圓角復古'],
             badge: 'NEW',
-            images: ['https://images.unsplash.com/photo-1609521267173-33dee0736a8f?w=800&q=80'],
+            images: ['https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80'],
             status: 'new',
             description: 'Volkswagen ID. Buzz 致敬經典 Microbus，方正車廂空間寬敞，七座佈局，續航 400km，適合家庭或商業用途。'
         },
@@ -699,7 +699,7 @@ function getSampleVehicles() {
             type: 'mpv',
             specs: ['續航540km', '六座旋轉', '三排SUV'],
             badge: null,
-            images: ['https://images.unsplash.com/photo-1633695028498-d7bd6c96497f?w=800&q=80'],
+            images: ['https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80'],
             status: 'available',
             description: 'Kia EV9 是品牌旗艦純電 SUV，六座佈局，第二排座椅可旋轉，續航 540km，適合大家庭。'
         },
