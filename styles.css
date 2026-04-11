@@ -2253,7 +2253,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 /* Date Grid */
 .date-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(44px, 1fr));
     gap: var(--space-xs);
 }
 
@@ -2461,7 +2461,10 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     }
 
     .date-grid {
-        grid-template-columns: repeat(7, 1fr);
+        grid-template-columns: repeat(7, minmax(38px, 1fr));
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: var(--space-xs);
     }
 
     .time-slots {
