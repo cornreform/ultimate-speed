@@ -343,7 +343,7 @@ Ultimate Speed Limited 專營全球高端電動車進口業務。我們相信潔
 
 ### Phase 2: Firebase Integration & Vehicle System
 - [x] Firebase project setup (Firestore, Storage, Auth)
-- [ ] Vehicle Detail Modal (gallery + booking)
+- [x] Vehicle Detail Modal (gallery + booking)
 - [ ] Firestore vehicle data loading (real-time)
 - [ ] Admin Panel (login, CRUD, image upload)
 - [ ] Google Form + Apps Script integration
@@ -415,7 +415,9 @@ const firebaseConfig = {
 ### Booking Flow
 1. Client clicks vehicle card → Detail Modal
 2. Client clicks "預約睇車" → Booking Modal
-3. Select date (14 days, Mon-Sat) + time slot (10:00-17:00)
+3. Select date (28 days / 4 weeks, Tue-Sat, skip Sunday) + time slot (10:00-17:00)
+   - Right panel: vehicle card with image, name, price, specs
+   - Today highlighted with blue glow
 4. Enter name + phone + select colleague
 5. Confirm → Opens wa.me link with pre-filled message
 
