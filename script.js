@@ -930,6 +930,11 @@ async function openBookingModal() {
     const specs = currentVehicle.specs || [];
     specsEl.innerHTML = specs.map(s => `<span class="vehicle-spec">${s}</span>`).join('');
 
+    const descEl = document.getElementById('bookingVehicleDesc');
+    const desc = currentVehicle.description || '';
+    descEl.textContent = desc;
+    descEl.style.display = desc ? 'block' : 'none';
+
     // Reset selections
     selectedDate = null;
     selectedTime = null;
