@@ -2121,6 +2121,16 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     align-items: center;
     justify-content: center;
     gap: var(--space-sm);
+    background: var(--electric-blue);
+    color: var(--white);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.booking-cta:hover {
+    box-shadow: 0 0 24px var(--electric-glow-strong);
+    transform: translateY(-1px);
 }
 
 /* ================================================
@@ -2318,13 +2328,26 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .booking-submit {
     width: 100%;
     padding: var(--space-md);
-    opacity: 0.5;
-    cursor: not-allowed;
+    background: var(--electric-blue);
+    color: var(--white);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .booking-submit:not(:disabled) {
     opacity: 1;
     cursor: pointer;
+    box-shadow: 0 0 24px var(--electric-glow-strong);
+    transform: translateY(-1px);
+}
+
+.booking-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
 }
 
 /* ================================================
