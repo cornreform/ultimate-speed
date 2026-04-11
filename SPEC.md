@@ -135,7 +135,7 @@ Success:            #00D4AA (成功狀態)
 ### Vehicle Cards
 - Hover: card lifts (translateY: -4px) + electric blue border glow (0 0 20px #00A8E820)
 - Image: scale 1.03 on hover (overflow hidden)
-- Badge: "NEW" (electric blue) / "SOLD" (muted gray)
+- Badge: "NEW" (electric blue, auto-assigned if listed within 7 days) / "SOLD" (muted gray)
 - Click: scrolls to contact form with vehicle pre-selected
 
 ### Stats Counter

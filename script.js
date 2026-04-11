@@ -98,16 +98,54 @@ function initScrollAnimations() {
 // Vehicle Grid
 // ================================================
 
-function initVehicleGrid() {
-    const grid = document.getElementById('vehicleGrid');
-    const toggleWrapper = document.getElementById('vehicleToggleWrapper');
-    const toggleBtn = document.getElementById('vehicleToggleBtn');
-    if (!grid) return;
+// ================================================
+// Collapsible vehicle grid state (global for reuse)
+// ================================================
+let vehicleGrid, vehicleToggleWrapper, vehicleToggleBtn;
+let vehicleIsExpanded = false;
+let vehicleCurrentFilter = 'all';
+const INITIAL_VISIBLE = 6;
 
-    const INITIAL_VISIBLE = 6;
-    let isExpanded = false;
-    let currentFilter = 'all';
-    let allVehicles = [];
+function applyVehicleCollapsibleState() {
+    if (!vehicleGrid) return;
+    const cards = vehicleGrid.querySelectorAll('.vehicle-card');
+    const total = cards.length;
+
+    // Only apply collapsible logic when on a page with the toggle button
+    if (vehicleToggleWrapper) {
+        const showToggle = vehicleCurrentFilter === 'all' && total > INITIAL_VISIBLE;
+        vehicleToggleWrapper.style.display = showToggle ? 'flex' : 'none';
+    }
+
+    cards.forEach((card, i) => {
+        if (vehicleToggleWrapper && vehicleCurrentFilter === 'all' && !vehicleIsExpanded && i >= INITIAL_VISIBLE) {
+            card.classList.add('hidden-initial');
+        } else {
+            card.classList.remove('hidden-initial');
+        }
+    });
+
+    if (vehicleToggleBtn) {
+        if (vehicleIsExpanded) {
+            vehicleToggleBtn.classList.add('expanded');
+            const txt = vehicleToggleBtn.querySelector('.toggle-text');
+            if (txt) txt.textContent = `收回（顯示先 ${INITIAL_VISIBLE} 部）`;
+        } else {
+            vehicleToggleBtn.classList.remove('expanded');
+            const txt = vehicleToggleBtn.querySelector('.toggle-text');
+            if (txt) txt.textContent = `查看更多精選車款（${total - INITIAL_VISIBLE}部）`;
+        }
+    }
+}
+
+function initVehicleGrid() {
+    vehicleGrid = document.getElementById('vehicleGrid');
+    vehicleToggleWrapper = document.getElementById('vehicleToggleWrapper');
+    vehicleToggleBtn = document.getElementById('vehicleToggleBtn');
+    if (!vehicleGrid) return;
+
+    vehicleIsExpanded = false;
+    vehicleCurrentFilter = 'all';
 
     // Sample vehicle data
     const vehicles = [
@@ -179,121 +217,86 @@ function initVehicleGrid() {
         },
         {
             id: 'VEH-007',
-            make: 'Kia',
-            model: 'EV6',
+            make: 'Tesla',
+            model: 'Model X',
             year: 2023,
-            price: 'HK$349,000',
+            price: 'HK$638,000',
             type: 'suv',
-            specs: ['續航510km', '800V快充', 'V2L供電'],
-            badge: 'HOT',
-            image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80'
+            specs: ['續航560km', '雙摩打四驅', 'Falcon Wing'],
+            badge: 'NEW',
+            image: 'https://images.unsplash.com/photo-1560958089-a1f29c3a419d?w=800&q=80'
         },
         {
             id: 'VEH-008',
-            make: 'BMW',
-            model: 'iX3',
+            make: 'Mercedes-Benz',
+            model: 'EQE SUV',
             year: 2024,
-            price: 'HK$549,000',
+            price: 'HK$598,000',
             type: 'suv',
-            specs: ['續航460km', 'M Sport', '全景天窗'],
+            specs: ['續航480km', 'AIR BODY CONTROL', 'MBUX'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1617531653332-bd46c16f9d5c?w=800&q=80'
         },
         {
             id: 'VEH-009',
-            make: 'Mercedes-Benz',
-            model: 'EQC',
-            year: 2023,
-            price: 'HK$658,000',
+            make: 'Volkswagen',
+            model: 'ID. Buzz',
+            year: 2024,
+            price: 'HK$419,000',
             type: 'mpv',
-            specs: ['續航450km', 'AMG Line', 'Burmester音響'],
-            badge: null,
-            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
+            specs: ['續航400km', '七座', '圓角復古'],
+            badge: 'NEW',
+            image: 'https://images.unsplash.com/photo-1609521267173-33dee0736a8f?w=800&q=80'
         },
         {
             id: 'VEH-010',
-            make: 'Audi',
-            model: 'e-tron GT',
+            make: 'Kia',
+            model: 'EV9',
             year: 2024,
-            price: 'HK$998,000',
-            type: 'sports',
-            specs: ['續航480km', 'RS版本', '矩陣式LED'],
-            badge: 'LIMITED',
-            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
+            price: 'HK$478,000',
+            type: 'mpv',
+            specs: ['續航540km', '六座旋轉', '三排SUV'],
+            badge: null,
+            image: 'https://images.unsplash.com/photo-1633695028498-d7bd6c96497f?w=800&q=80'
         },
         {
             id: 'VEH-011',
-            make: 'Volkswagen',
-            model: 'ID.4',
-            year: 2023,
-            price: 'HK$279,000',
-            type: 'suv',
-            specs: ['續航520km', '后驅', '全景天窗'],
+            make: 'Maxus',
+            model: 'eDeliver 9',
+            year: 2024,
+            price: 'HK$328,000',
+            type: 'lightgv',
+            specs: ['續航280km', '貨容量 6.5m³', '商用'],
             badge: null,
-            image: 'https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'
         },
         {
             id: 'VEH-012',
-            make: 'Volvo',
-            model: 'EX90',
+            make: 'BYD',
+            model: 'EA1',
             year: 2024,
-            price: 'HK$799,000',
-            type: 'suv',
-            specs: ['續航580km', '七座', 'Pilot Assist'],
+            price: 'HK$198,000',
+            type: 'lightgv',
+            specs: ['續航320km', '四四方方', '入門電車'],
             badge: 'NEW',
-            image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80'
-        },
-        {
-            id: 'VEH-013',
-            make: 'Ford',
-            model: 'E-Transit',
-            year: 2024,
-            price: 'HK$498,000',
-            type: 'lightgoods',
-            specs: ['續航350km', '載重1.6噸', '快速充電'],
-            badge: null,
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'
         }
     ];
     allVehicles = vehicles;
 
-    function applyCollapsibleState() {
-        const cards = grid.querySelectorAll('.vehicle-card');
-        const total = cards.length;
-        const showToggle = currentFilter === 'all' && total > INITIAL_VISIBLE;
-
-        if (toggleWrapper) {
-            toggleWrapper.style.display = showToggle ? 'flex' : 'none';
-        }
-
-        cards.forEach((card, i) => {
-            if (currentFilter === 'all' && !isExpanded && i >= INITIAL_VISIBLE) {
-                card.classList.add('hidden-initial');
-            } else {
-                card.classList.remove('hidden-initial');
-            }
-        });
-
-        if (toggleBtn) {
-            if (isExpanded) {
-                toggleBtn.classList.add('expanded');
-                toggleBtn.querySelector('.toggle-expand-text').textContent = `收回（顯示先 ${INITIAL_VISIBLE} 部）`;
-            } else {
-                toggleBtn.classList.remove('expanded');
-            }
-        }
-    }
-
     // Render vehicles
     const renderVehicles = (filter = 'all') => {
-        currentFilter = filter;
-        isExpanded = false;
+        vehicleCurrentFilter = filter;
+        vehicleIsExpanded = false;
 
         const filtered = filter === 'all'
             ? vehicles
-            : vehicles.filter(v => v.type === filter);
+            : vehicles.filter(v => {
+                if (filter === 'lightgoods') return v.type === 'lightgv';
+                return v.type === filter;
+            });
 
-        grid.innerHTML = filtered.map((v, i) => `
+        vehicleGrid.innerHTML = filtered.map((v, i) => `
             <div class="vehicle-card animate-on-scroll" data-id="${v.id}" style="transition-delay: ${i * 100}ms">
                 <div class="vehicle-image">
                     <img src="${v.image}" alt="${v.make} ${v.model}" loading="lazy">
@@ -310,7 +313,7 @@ function initVehicleGrid() {
         `).join('');
 
         // Re-observe new elements for scroll animation
-        const newElements = grid.querySelectorAll('.animate-on-scroll');
+        const newElements = vehicleGrid.querySelectorAll('.animate-on-scroll');
         newElements.forEach(el => {
             el.classList.remove('visible');
             setTimeout(() => {
@@ -330,10 +333,10 @@ function initVehicleGrid() {
         });
 
         // Apply collapsible state after cards are added
-        applyCollapsibleState();
+        applyVehicleCollapsibleState();
 
         // Attach click handlers
-        grid.querySelectorAll('.vehicle-card').forEach(card => {
+        vehicleGrid.querySelectorAll('.vehicle-card').forEach(card => {
             card.addEventListener('click', () => {
                 const vehicle = allVehicles.find(v => v.id === card.dataset.id);
                 if (vehicle) openVehicleModal(vehicle);
@@ -342,10 +345,10 @@ function initVehicleGrid() {
     };
 
     // Toggle button handler
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-            isExpanded = !isExpanded;
-            applyCollapsibleState();
+    if (vehicleToggleBtn) {
+        vehicleToggleBtn.addEventListener('click', () => {
+            vehicleIsExpanded = !vehicleIsExpanded;
+            applyVehicleCollapsibleState();
         });
     }
 
@@ -649,6 +652,84 @@ function getSampleVehicles() {
             images: ['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'],
             status: 'available',
             description: 'Subaru Solterra 與 Toyota 共同開發，標配 X-MODE 越野模式及四驅系統。'
+        },
+        {
+            id: 'VEH-007',
+            make: 'Tesla',
+            model: 'Model X',
+            year: 2023,
+            price: 'HK$638,000',
+            type: 'suv',
+            specs: ['續航560km', '雙摩打四驅', 'Falcon Wing'],
+            badge: 'NEW',
+            images: ['https://images.unsplash.com/photo-1560958089-a1f29c3a419d?w=800&q=80'],
+            status: 'new',
+            description: 'Tesla Model X 標配 Falcon Wing 車門，續航 560km，雙摩打四驅，鷹翼門設計極具未來感。'
+        },
+        {
+            id: 'VEH-008',
+            make: 'Mercedes',
+            model: 'EQE SUV',
+            year: 2024,
+            price: 'HK$598,000',
+            type: 'suv',
+            specs: ['續航480km', 'AIR BODY CONTROL', 'MBUX'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-1617531653332-bd46c16f9d5c?w=800&q=80'],
+            status: 'available',
+            description: 'Mercedes-Benz EQE SUV 採用純電 EVA2 平台，AIR BODY CONTROL 氣壓懸掛，MBUX Hyperscreen 大面積屏幕。'
+        },
+        {
+            id: 'VEH-009',
+            make: 'Volkswagen',
+            model: 'ID. Buzz',
+            year: 2024,
+            price: 'HK$419,000',
+            type: 'mpv',
+            specs: ['續航400km', '七座', '圓角復古'],
+            badge: 'NEW',
+            images: ['https://images.unsplash.com/photo-1609521267173-33dee0736a8f?w=800&q=80'],
+            status: 'new',
+            description: 'Volkswagen ID. Buzz 致敬經典 Microbus，方正車廂空間寬敞，七座佈局，續航 400km，適合家庭或商業用途。'
+        },
+        {
+            id: 'VEH-010',
+            make: 'Kia',
+            model: 'EV9',
+            year: 2024,
+            price: 'HK$478,000',
+            type: 'mpv',
+            specs: ['續航540km', '六座旋轉', '三排SUV'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-1633695028498-d7bd6c96497f?w=800&q=80'],
+            status: 'available',
+            description: 'Kia EV9 是品牌旗艦純電 SUV，六座佈局，第二排座椅可旋轉，續航 540km，適合大家庭。'
+        },
+        {
+            id: 'VEH-011',
+            make: 'Maxus',
+            model: 'eDeliver 9',
+            year: 2024,
+            price: 'HK$328,000',
+            type: 'lightgv',
+            specs: ['續航280km', '貨容量 6.5m³', '商用'],
+            badge: null,
+            images: ['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'],
+            status: 'available',
+            description: 'Maxus eDeliver 9 是純電動輕型客貨車，載貨容量達 6.5 立方米，續航 280km，適合物流或送貨用途。'
+        },
+        {
+            id: 'VEH-012',
+            make: 'BYD',
+            model: 'EA1',
+            year: 2024,
+            price: 'HK$198,000',
+            type: 'lightgv',
+            specs: ['續航320km', '四四方方', '入門電車'],
+            badge: 'NEW',
+            images: ['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80'],
+            status: 'new',
+            description: '比亞迪 EA1 定位入門純電車，續航 320km，小巧實用，適合城市通勤或商業配送。'
         }
     ];
 }
@@ -713,7 +794,20 @@ function renderVehicleGrid(vehicles) {
     const noResults = document.getElementById('searchNoResults');
     if (noResults) noResults.style.display = 'none';
 
-    grid.innerHTML = vehicles.map((v, i) => `
+    // Auto-badge: vehicles listed within 7 days show "NEW"
+    const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const vehiclesWithBadge = vehicles.map(v => {
+        let badge = v.badge;
+        if (!badge && v.listedAt) {
+            const listedDate = new Date(v.listedAt).getTime();
+            if (!isNaN(listedDate) && listedDate >= sevenDaysAgo) {
+                badge = 'NEW';
+            }
+        }
+        return { ...v, badge };
+    });
+
+    grid.innerHTML = vehiclesWithBadge.map((v, i) => `
         <div class="vehicle-card animate-on-scroll" data-id="${v.id}" data-type="${v.type || ''}" style="transition-delay: ${i * 100}ms">
             <div class="vehicle-image">
                 <img src="${v.images?.[0] || v.image || ''}" alt="${v.make} ${v.model}" loading="lazy">
@@ -729,42 +823,6 @@ function renderVehicleGrid(vehicles) {
         </div>
     `).join('');
 
-    // Collapsible: show only INITIAL_VISIBLE, show toggle if more
-    const INITIAL_VISIBLE = 6;
-    const cards = grid.querySelectorAll('.vehicle-card');
-    const toggleWrapper = document.getElementById('vehicleToggleWrapper');
-    const toggleBtn = document.getElementById('vehicleToggleBtn');
-    let isExpanded = false;
-
-    if (toggleWrapper && cards.length > INITIAL_VISIBLE) {
-        toggleWrapper.style.display = 'flex';
-        cards.forEach((card, i) => {
-            card.classList.toggle('hidden-initial', i >= INITIAL_VISIBLE);
-        });
-        toggleBtn.classList.remove('expanded');
-        toggleBtn.querySelector('.toggle-text').textContent = `查看更多精選車款（${cards.length - INITIAL_VISIBLE}部）`;
-    } else if (toggleWrapper) {
-        toggleWrapper.style.display = 'none';
-        cards.forEach(card => card.classList.remove('hidden-initial'));
-    }
-
-    if (toggleBtn) {
-        toggleBtn.onclick = () => {
-            isExpanded = !isExpanded;
-            // Always query fresh cards from DOM (avoids stale reference after search/render)
-            grid.querySelectorAll('.vehicle-card').forEach((card, i) => {
-                if (i >= INITIAL_VISIBLE) {
-                    card.classList.toggle('hidden-initial', !isExpanded);
-                }
-            });
-            const total = grid.querySelectorAll('.vehicle-card').length;
-            toggleBtn.classList.toggle('expanded', isExpanded);
-            toggleBtn.querySelector('.toggle-text').textContent = isExpanded
-                ? `收回（顯示先 ${INITIAL_VISIBLE} 部）`
-                : `查看更多精選車款（${total - INITIAL_VISIBLE}部）`;
-        };
-    }
-
     // Attach click handlers
     grid.querySelectorAll('.vehicle-card').forEach(card => {
         card.addEventListener('click', () => {
@@ -775,6 +833,9 @@ function renderVehicleGrid(vehicles) {
 
     // Re-observe for scroll animation
     initScrollAnimations();
+
+    // Apply collapsible state after rendering
+    applyVehicleCollapsibleState();
 }
 
 // ================================================
