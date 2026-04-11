@@ -118,6 +118,8 @@ function applyVehicleCollapsibleState() {
     }
 
     cards.forEach((card, i) => {
+        // Only apply collapsible hiding when toggle button exists (index.html)
+        // On vehicles.html there is no toggle, so show all vehicles
         if (vehicleToggleWrapper && vehicleCurrentFilter === 'all' && !vehicleIsExpanded && i >= INITIAL_VISIBLE) {
             card.classList.add('hidden-initial');
         } else {
