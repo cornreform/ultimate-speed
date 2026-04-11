@@ -2153,7 +2153,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .booking-right {
     flex: 0 0 340px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
 }
 
