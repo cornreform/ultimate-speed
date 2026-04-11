@@ -1764,17 +1764,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     transform: rotate(180deg);
 }
 
-.vehicle-toggle-btn.expanded .toggle-text {
-    display: none;
-}
-
-.vehicle-toggle-btn .toggle-expand-text {
-    display: none;
-}
-
-.vehicle-toggle-btn.expanded .toggle-expand-text {
-    display: inline;
-}
+/* Static text - no text swap on toggle */
 
 /* Hide cards beyond initial 6 */
 .vehicle-card.hidden-initial {

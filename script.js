@@ -130,12 +130,8 @@ function applyVehicleCollapsibleState() {
     if (vehicleToggleBtn) {
         if (vehicleIsExpanded) {
             vehicleToggleBtn.classList.add('expanded');
-            const txt = vehicleToggleBtn.querySelector('.toggle-text');
-            if (txt) txt.textContent = `收回（顯示先 ${INITIAL_VISIBLE} 部）`;
         } else {
             vehicleToggleBtn.classList.remove('expanded');
-            const txt = vehicleToggleBtn.querySelector('.toggle-text');
-            if (txt) txt.textContent = `查看更多精選車款（${total - INITIAL_VISIBLE}部）`;
         }
     }
 }
