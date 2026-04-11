@@ -922,6 +922,14 @@ async function openBookingModal() {
     imgEl.src = vehicleImg;
     imgEl.style.display = vehicleImg ? 'block' : 'none';
 
+    // Populate vehicle card info
+    document.getElementById('bookingVehicleCardName').textContent = `${currentVehicle.year} ${currentVehicle.make} ${currentVehicle.model}`;
+    document.getElementById('bookingVehiclePrice').textContent = currentVehicle.price || '';
+
+    const specsEl = document.getElementById('bookingVehicleSpecs');
+    const specs = currentVehicle.specs || [];
+    specsEl.innerHTML = specs.map(s => `<span class="vehicle-spec">${s}</span>`).join('');
+
     // Reset selections
     selectedDate = null;
     selectedTime = null;

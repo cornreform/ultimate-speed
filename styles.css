@@ -2151,23 +2151,65 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 }
 
 .booking-right {
-    flex: 0 0 320px;
+    flex: 0 0 340px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
+}
+
+.booking-vehicle-card {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
 }
 
 .booking-right img {
     width: 100%;
-    height: 240px;
+    height: 200px;
     object-fit: cover;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
+    display: block;
 }
 
 .booking-right img[src=""],
 .booking-right img:not([src]) {
     display: none;
+}
+
+.booking-vehicle-info {
+    padding: var(--space-md);
+}
+
+.booking-vehicle-name {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--space-xs);
+}
+
+.booking-vehicle-price {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--electric-blue);
+    margin-bottom: var(--space-md);
+}
+
+.booking-vehicle-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.booking-vehicle-specs .vehicle-spec {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
 }
 
 .booking-title {
@@ -2407,6 +2449,12 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
     .booking-right {
         flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .booking-vehicle-card {
+        max-width: 400px;
+        margin: 0 auto;
     }
 
     .booking-right img {
