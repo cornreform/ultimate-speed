@@ -2139,7 +2139,29 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
 .booking-modal-content {
     padding: var(--space-xl);
-    max-width: 500px;
+    display: flex;
+    gap: var(--space-xl);
+    max-width: 900px;
+}
+
+.booking-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-right {
+    flex: 0 0 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-right img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
 }
 
 .booking-title {
@@ -2198,6 +2220,11 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .date-cell.selected {
     background: var(--electric-blue);
     border-color: var(--electric-blue);
+}
+
+.date-cell.today {
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 8px var(--electric-glow);
 }
 
 .date-cell.disabled {
@@ -2368,11 +2395,20 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     }
 
     .booking-modal-content {
+        flex-direction: column;
         padding: var(--space-md);
     }
 
+    .booking-right {
+        flex: 0 0 auto;
+    }
+
+    .booking-right img {
+        height: 160px;
+    }
+
     .date-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(7, 1fr);
     }
 
     .time-slots {

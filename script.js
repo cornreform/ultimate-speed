@@ -916,6 +916,10 @@ async function openBookingModal() {
 
     document.getElementById('bookingVehicleName').textContent = `${currentVehicle.year} ${currentVehicle.make} ${currentVehicle.model}`;
 
+    // Set vehicle image in booking modal
+    const vehicleImg = currentVehicle.images?.[0] || currentVehicle.image || '';
+    document.getElementById('bookingVehicleImage').src = vehicleImg;
+
     // Reset selections
     selectedDate = null;
     selectedTime = null;
@@ -987,7 +991,10 @@ function renderDateGrid() {
     const days = [];
     const today = new Date();
 
-    for (let i = 0; i < 14; i++) {
+    // Collect 4 weeks of available dates (skip Sundays)
+    let daysAdded = 0;
+    const targetDays = 28; // 4 weeks
+    for (let i = 0; i < 60 && daysAdded < targetDays; i++) {
         const date = new Date(today);
         date.setDate(today.getDate() + i);
 
@@ -995,16 +1002,17 @@ function renderDateGrid() {
         if (date.getDay() === 0) continue;
 
         days.push(date);
+        daysAdded++;
     }
 
-    grid.innerHTML = days.map(date => {
+    grid.innerHTML = days.map((date, idx) => {
         const dayName = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
         const dayNum = date.getDate();
         const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-        const isWeekend = date.getDay() === 6; // Saturday
+        const isToday = idx === 0;
 
         return `
-            <div class="date-cell" data-date="${dateStr}">
+            <div class="date-cell${isToday ? ' today' : ''}" data-date="${dateStr}">
                 <span class="date-day-name">${dayName}</span>
                 <span class="date-day-num">${dayNum}</span>
             </div>

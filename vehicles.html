@@ -156,31 +156,36 @@
                 </svg>
             </button>
             <div class="modal-content booking-modal-content">
-                <h2 class="booking-title">預約睇車</h2>
-                <p class="booking-subtitle" id="bookingVehicleName"></p>
-                <div class="booking-form">
-                    <div class="booking-section">
-                        <h3 class="booking-section-title">選擇日期</h3>
-                        <div class="date-grid" id="dateGrid"></div>
-                    </div>
-                    <div class="booking-section">
-                        <h3 class="booking-section-title">選擇時間</h3>
-                        <div class="time-slots" id="timeSlots"></div>
-                    </div>
-                    <div class="booking-section">
-                        <h3 class="booking-section-title">您的資料</h3>
-                        <div class="form-group">
-                            <label for="clientName" class="form-label">姓名 <span class="required">*</span></label>
-                            <input type="text" id="clientName" class="form-input" placeholder="請輸入姓名" required>
+                <div class="booking-left">
+                    <h2 class="booking-title">預約睇車</h2>
+                    <p class="booking-subtitle" id="bookingVehicleName"></p>
+                    <div class="booking-form">
+                        <div class="booking-section">
+                            <h3 class="booking-section-title">選擇日期</h3>
+                            <div class="date-grid" id="dateGrid"></div>
                         </div>
-                        <div class="form-group">
-                            <label for="clientPhone" class="form-label">電話 <span class="required">*</span></label>
-                            <input type="tel" id="clientPhone" class="form-input" placeholder="例：91234567" required>
+                        <div class="booking-section">
+                            <h3 class="booking-section-title">選擇時間</h3>
+                            <div class="time-slots" id="timeSlots"></div>
                         </div>
+                        <div class="booking-section">
+                            <h3 class="booking-section-title">您的資料</h3>
+                            <div class="form-group">
+                                <label for="clientName" class="form-label">姓名 <span class="required">*</span></label>
+                                <input type="text" id="clientName" class="form-input" placeholder="請輸入姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone" class="form-label">電話 <span class="required">*</span></label>
+                                <input type="tel" id="clientPhone" class="form-input" placeholder="例：91234567" required>
+                            </div>
+                        </div>
+                        <button class="btn-primary booking-submit" id="confirmBooking">
+                            與專人聯絡
+                        </button>
                     </div>
-                    <button class="btn-primary booking-submit" id="confirmBooking">
-                        與專人聯絡
-                    </button>
+                </div>
+                <div class="booking-right">
+                    <img id="bookingVehicleImage" src="" alt="Vehicle">
                 </div>
             </div>
         </div>
