@@ -919,10 +919,6 @@ async function openBookingModal() {
     // Reset selections
     selectedDate = null;
     selectedTime = null;
-    selectedColleague = null;
-
-    // Load colleagues
-    await loadColleagues();
 
     // Render date grid (next 14 days, skip Sundays)
     renderDateGrid();
@@ -1048,25 +1044,25 @@ function updateBookingSubmitState() {
     const name = document.getElementById('clientName').value.trim();
     const phone = document.getElementById('clientPhone').value.trim();
 
-    const isValid = selectedDate && selectedTime && name && phone && selectedColleague;
+    const isValid = selectedDate && selectedTime && name && phone;
     btn.disabled = !isValid;
 }
 
 function confirmBooking() {
-    if (!selectedDate || !selectedTime || !selectedColleague) return;
+    if (!selectedDate || !selectedTime) return;
 
     const name = document.getElementById('clientName').value.trim();
     const phone = document.getElementById('clientPhone').value.trim();
     const vehicleName = `${currentVehicle.year} ${currentVehicle.make} ${currentVehicle.model}`;
 
-    const message = `預約睇車%0A%0A` +
-        `車型: ${vehicleName}%0A` +
-        `日期: ${selectedDate}%0A` +
-        `時間: ${selectedTime}%0A` +
-        `客戶: ${name}%0A` +
-        `電話: ${phone}`;
+    const message = `您好，我想要預約睇車。%0A%0A` +
+        `📅 日期：${selectedDate}%0A` +
+        `⏰ 時間：${selectedTime}%0A` +
+        `🚗 車型：${vehicleName}%0A` +
+        `👤 姓名：${name}%0A` +
+        `📞 電話：${phone}`;
 
-    const whatsappUrl = `https://wa.me/${selectedColleague.phone}?text=${message}`;
+    const whatsappUrl = `https://wa.me/85256781234?text=${message}`;
 
     window.open(whatsappUrl, '_blank');
 
