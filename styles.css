@@ -2162,13 +2162,12 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    width: fit-content;
+    width: 340px;
 }
 
 .booking-right img {
+    width: 340px;
     height: 200px;
-    width: auto;
-    max-width: 400px;
     object-fit: cover;
     display: block;
 }
@@ -2463,11 +2462,13 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     }
 
     .booking-vehicle-card {
-        max-width: 400px;
+        width: 100%;
+        max-width: 340px;
         margin: 0 auto;
     }
 
     .booking-right img {
+        width: 100%;
         height: 160px;
     }
 
