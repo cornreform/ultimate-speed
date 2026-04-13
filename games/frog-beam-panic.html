@@ -38,13 +38,12 @@ let bullets=[];
 let enemies=[];
 let heartX,heartY;
 const TARGET_SCORE=100;
-let groundY;
-const GROUND_HEIGHT=50;
+const GROUND_Y_RATIO=0.85;
 
 let frogPivotX;
 let frogPivotY;
 
-let aimAngle=-Math.PI/2; // Start pointing up
+let aimAngle=-Math.PI/2;
 let isAiming=false;
 
 function getDifficulty(){
@@ -62,11 +61,10 @@ function getSpawnInterval(){
 function resize(){
   W=canvas.width=innerWidth;
   H=canvas.height=innerHeight;
-  groundY=H-GROUND_HEIGHT;
   frogPivotX=W/2;
-  frogPivotY=groundY;
+  frogPivotY=H*GROUND_Y_RATIO;
   heartX=W-80;
-  heartY=120;
+  heartY=H*0.15;
 }
 resize();
 window.addEventListener('resize',resize);
@@ -83,7 +81,6 @@ function updateAim(touchX,touchY){
   const dx=touchX-frogPivotX;
   const dy=touchY-frogPivotY;
   aimAngle=Math.atan2(dy,dx);
-  // Clamp to upper half (pointing up only)
   if(aimAngle>0) aimAngle=0;
   if(aimAngle<-Math.PI) aimAngle=-Math.PI;
 }
@@ -99,7 +96,7 @@ function spawnEnemy(){
     y=-size;
   } else {
     x=W+size;
-    y=Math.random()*(groundY-50);
+    y=Math.random()*(frogPivotY-50);
   }
   
   enemies.push({x,y,size,type,vx:0,vy:0});
@@ -133,8 +130,6 @@ function drawFrog(){
   ctx.save();
   ctx.translate(frogPivotX, frogPivotY-30);
   ctx.rotate(aimAngle);
-  // Frog image faces right initially, rotate so it points in aimAngle direction
-  // Draw frog centered at pivot
   ctx.drawImage(frogImg, -40, -20, 80, 40);
   ctx.restore();
 }
@@ -241,42 +236,26 @@ function drawEnemy(e){
   ctx.restore();
 }
 
-function drawGround(){
-  ctx.fillStyle='#8d6e63';
-  ctx.fillRect(0,groundY,W,GROUND_HEIGHT);
-  ctx.fillStyle='#66bb6a';
-  ctx.fillRect(0,groundY,W,8);
-}
-
 function drawBackground(){
   ctx.fillStyle='#5c94fc';
-  ctx.fillRect(0,0,W,groundY);
+  ctx.fillRect(0,0,W,H);
   
   ctx.fillStyle='#fff';
   for(let i=0;i<5;i++){
     const cx=((Date.now()/120+i*200)%(W+120))-60;
-    const cy=30+i*35;
+    const cy=50+i*50;
     ctx.beginPath();
     ctx.arc(cx,cy,14,0,Math.PI*2);
     ctx.arc(cx+12,cy-5,10,0,Math.PI*2);
     ctx.arc(cx+22,cy,14,0,Math.PI*2);
     ctx.fill();
   }
-  
-  ctx.fillStyle='#00b0ff';
-  ctx.beginPath();
-  ctx.arc(100,groundY,70,Math.PI,0);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(W-100,groundY,80,Math.PI,0);
-  ctx.fill();
 }
 
 let lastSpawn=0;
 function loop(ts){
   ctx.clearRect(0,0,W,H);
   drawBackground();
-  drawGround();
   
   drawAimLine();
   drawFrog();
@@ -329,7 +308,7 @@ function loop(ts){
       document.getElementById('gameover').style.display='block';
     }
     
-    if(e.x<-e.size*2 || e.y>groundY+e.size*2){
+    if(e.x<-e.size*2 || e.y<-e.size*2){
       enemies.splice(i,1);
     }
   }
