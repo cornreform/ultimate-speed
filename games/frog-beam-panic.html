@@ -41,10 +41,8 @@ const TARGET_SCORE=100;
 let groundY;
 const GROUND_HEIGHT=50;
 
-// Frog pivot point at bottom center (like clock pendulum)
 let frogPivotX;
 let frogPivotY;
-const FROG_PIVOT_OFFSET_Y=50; // Distance from bottom
 
 let aimAngle=-Math.PI/2; // Start pointing up
 let isAiming=false;
@@ -73,7 +71,6 @@ function resize(){
 resize();
 window.addEventListener('resize',resize);
 
-// Aim by touch - only affects angle, frog stays at pivot
 canvas.addEventListener('touchstart',e=>{e.preventDefault();isAiming=true;updateAim(e.touches[0].clientX,e.touches[0].clientY)});
 canvas.addEventListener('touchmove',e=>{e.preventDefault();if(isAiming)updateAim(e.touches[0].clientX,e.touches[0].clientY)});
 canvas.addEventListener('touchend',e=>{e.preventDefault();if(isAiming){shootBullet();isAiming=false}});
@@ -83,11 +80,10 @@ canvas.addEventListener('mousemove',e=>{if(isAiming)updateAim(e.clientX,e.client
 canvas.addEventListener('mouseup',e=>{if(isAiming){shootBullet();isAiming=false}});
 
 function updateAim(touchX,touchY){
-  // Calculate angle from frog pivot to touch point
   const dx=touchX-frogPivotX;
   const dy=touchY-frogPivotY;
   aimAngle=Math.atan2(dy,dx);
-  // Clamp to upper half only (pointing up, -PI to 0)
+  // Clamp to upper half (pointing up only)
   if(aimAngle>0) aimAngle=0;
   if(aimAngle<-Math.PI) aimAngle=-Math.PI;
 }
@@ -135,39 +131,24 @@ function shootBullet(){
 
 function drawFrog(){
   ctx.save();
-  // Rotate around pivot point at bottom center
-  ctx.translate(frogPivotX, frogPivotY);
-  ctx.rotate(aimAngle + Math.PI/2); // +PI/2 because frog starts pointing up (-PI/2)
-  
-  // Draw frog body centered at pivot
-  // Frog image is 483x148, scale down to ~80px wide
-  const scale=80/483;
-  ctx.drawImage(frogImg, -40, -40*148/483, 80, 40);
+  ctx.translate(frogPivotX, frogPivotY-30);
+  ctx.rotate(aimAngle);
+  // Frog image faces right initially, rotate so it points in aimAngle direction
+  // Draw frog centered at pivot
+  ctx.drawImage(frogImg, -40, -20, 80, 40);
   ctx.restore();
 }
 
 function drawAimLine(){
-  // Draw cannon barrel extending from frog mouth
-  const barrelLen=60;
-  const mouthX=frogPivotX+Math.cos(aimAngle)*70;
-  const mouthY=frogPivotY-30+Math.sin(aimAngle)*70;
-  
+  if(!isAiming) return;
+  const len=120;
   ctx.save();
-  ctx.strokeStyle='rgba(255,200,100,0.8)';
-  ctx.lineWidth=8;
-  ctx.lineCap='round';
-  ctx.beginPath();
-  ctx.moveTo(frogPivotX+Math.cos(aimAngle)*30, frogPivotY-30+Math.sin(aimAngle)*30);
-  ctx.lineTo(mouthX, mouthY);
-  ctx.stroke();
-  
-  // Draw aiming line
-  ctx.strokeStyle='rgba(255,255,255,0.6)';
-  ctx.lineWidth=2;
+  ctx.strokeStyle='rgba(255,255,255,0.7)';
+  ctx.lineWidth=3;
   ctx.setLineDash([6,4]);
   ctx.beginPath();
-  ctx.moveTo(mouthX, mouthY);
-  ctx.lineTo(frogPivotX+Math.cos(aimAngle)*150, frogPivotY-30+Math.sin(aimAngle)*150);
+  ctx.moveTo(frogPivotX,frogPivotY-30);
+  ctx.lineTo(frogPivotX+Math.cos(aimAngle)*len,frogPivotY-30+Math.sin(aimAngle)*len);
   ctx.stroke();
   ctx.restore();
 }
@@ -297,8 +278,8 @@ function loop(ts){
   drawBackground();
   drawGround();
   
-  drawFrog();
   drawAimLine();
+  drawFrog();
   
   for(let i=bullets.length-1;i>=0;i--){
     const b=bullets[i];
@@ -343,7 +324,6 @@ function loop(ts){
     e.y+=e.vy;
     drawEnemy(e);
     
-    // Collision with frog
     if(Math.abs(e.x-frogPivotX)<50 && Math.abs(e.y-(frogPivotY-20))<40){
       gameOver=true;
       document.getElementById('gameover').style.display='block';
@@ -359,7 +339,6 @@ function loop(ts){
   if(!gameOver && !win) animId=requestAnimationFrame(loop);
 }
 
-// Start when images ready
 let imagesReady=0;
 frogImg.onload=function(){imagesReady++;if(imagesReady>=2)loop(0);};
 bulletImg.onload=function(){imagesReady++;if(imagesReady>=2)loop(0);};
