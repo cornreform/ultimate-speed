@@ -74,8 +74,8 @@ canvas.addEventListener('mousemove',e=>{if(isAiming)updateAim(e.clientX,e.client
 canvas.addEventListener('mouseup',e=>{if(isAiming){shootBullet();isAiming=false}});
 
 function updateAim(touchX,touchY){
-  // REVERSED: touch below frog = aim up, touch above frog = aim down
-  const dx=touchX-frogPivotX;
+  // BOTH reversed: finger below = aim up, finger right = aim left
+  const dx=frogPivotX-touchX;  // reversed!
   const dy=frogPivotY-touchY; // reversed!
   aimAngle=Math.atan2(dy,dx);
   if(aimAngle>0) aimAngle=0;
