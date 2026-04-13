@@ -56,8 +56,8 @@ function resize(){
   W=canvas.width=innerWidth;
   H=canvas.height=innerHeight;
   groundY=H-GROUND_HEIGHT;
-  frogX=80;
-  frogY=groundY;
+  frogX=30;  // Far left
+  frogY=groundY;  // Feet touching ground
   heartX=W-60;
   heartY=groundY;
 }
@@ -83,21 +83,21 @@ function spawnEnemy(){
 }
 
 function shootBullet(){
-  bullets.push({x:frogX+70,y:frogY-40,vx:10,life:80});
+  bullets.push({x:frogX+100,y:frogY-50,vx:2,life:200});  // 5x slower (2 instead of 10)
 }
 
 function drawFrog(x,y){
   ctx.save();
   ctx.translate(x,y);
-  ctx.drawImage(frogImg, 0, 0, 800, 800, -20, -80, 140, 100);
+  // Bigger frog (1.8x), feet at bottom (y adjustment)
+  ctx.drawImage(frogImg, 0, 0, 800, 800, -30, -160, 180, 120);
   ctx.restore();
 }
 
 function drawBullet(b){
   ctx.save();
   ctx.translate(b.x, b.y);
-  // Draw the bullet image (frog shooting into heart)
-  ctx.drawImage(bulletImg, 0, 0, 500, 500, -25, -25, 50, 50);
+  ctx.drawImage(bulletImg, 0, 0, 500, 500, -20, -20, 40, 40);
   ctx.restore();
 }
 
@@ -236,7 +236,7 @@ function loop(ts){
   
   drawFrog(frogX,frogY);
   
-  if(ts-lastShot>250 && !win){
+  if(ts-lastShot>400 && !win){  // Slower shooting
     shootBullet();
     lastShot=ts;
   }
@@ -281,7 +281,7 @@ function loop(ts){
     e.x+=e.vx;
     drawEnemy(e);
     
-    if(e.x<frogX+50 && e.x+e.size>frogX && frogY>=groundY-10){
+    if(e.x<frogX+60 && e.x+e.size>frogX && frogY>=groundY-10){
       gameOver=true;
       document.getElementById('gameover').style.display='block';
     }
@@ -296,7 +296,6 @@ function loop(ts){
   if(!gameOver && !win) animId=requestAnimationFrame(loop);
 }
 
-// Wait for images to load
 let imagesLoaded=0;
 function onImageLoad(){
   imagesLoaded++;
