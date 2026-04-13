@@ -28,130 +28,156 @@ canvas{display:block}
 <script>
 const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
 let W,H,score=0,gameOver=false,win=false,animId;
-let frogX,frogY;
+let frogX,frogY,frogVY=0;
 let beams=[];
 let enemies=[];
 let heartX,heartY;
 const TARGET_SCORE=100;
-const GROUND_HEIGHT=50;
+const GROUND_Y=0;
+let groundY;
 
 function getDifficulty(){
   return Math.floor(score/50);
 }
 
 function getEnemySpeed(){
-  return 3+getDifficulty()*0.7;
+  return 2.5+getDifficulty()*0.6;
 }
 
 function getSpawnInterval(){
-  return Math.max(400,1000-getDifficulty()*100);
+  return Math.max(600,1200-getDifficulty()*100);
 }
 
 function resize(){
   W=canvas.width=innerWidth;
   H=canvas.height=innerHeight;
-  frogX=70;
-  frogY=H-GROUND_HEIGHT-20;
-  heartX=W-50;
-  heartY=H-GROUND_HEIGHT-20;
+  groundY=H-50;
+  frogX=80;
+  frogY=groundY;
+  heartX=W-60;
+  heartY=groundY;
 }
 resize();
 window.addEventListener('resize',resize);
 
-let touching=false, targetY=0;
-canvas.addEventListener('touchstart',e=>{e.preventDefault();touching=true;targetY=e.touches[0].clientY});
-canvas.addEventListener('touchmove',e=>{e.preventDefault();if(touching){targetY=e.touches[0].clientY}});
+// Touch - tap to jump
+let touching=false;
+canvas.addEventListener('touchstart',e=>{e.preventDefault();touching=true});
 canvas.addEventListener('touchend',e=>{e.preventDefault();touching=false});
-canvas.addEventListener('mousedown',e=>{touching=true;targetY=e.clientY});
-canvas.addEventListener('mousemove',e=>{if(touching)targetY=e.clientY});
+canvas.addEventListener('mousedown',e=>{touching=true});
 canvas.addEventListener('mouseup',e=>{touching=false});
 
 function spawnEnemy(){
   const types=['bug','fly','bee'];
   const type=types[Math.floor(Math.random()*3)];
-  const size=20+Math.random()*12;
+  const size=20+Math.random()*10;
   enemies.push({
     x:W+size,
-    y:H-GROUND_HEIGHT-size-Math.random()*(H-GROUND_HEIGHT-100),
+    y:groundY-size,
     vx:-getEnemySpeed(),
-    size,type,wobble:Math.random()*0.2
+    size,type
   });
 }
 
 function shootBeam(){
-  beams.push({x:frogX+25,y:frogY,vx:12,life:100});
+  beams.push({x:frogX+40,y:frogY-25,vx:14,life:60});
 }
 
-function drawFrog(x,y){
+function drawFrog(x,y, jumping){
   ctx.save();
   ctx.translate(x,y);
   
-  // Body - oval, side view
+  // Body - round frog body
   ctx.fillStyle='#4caf50';
   ctx.strokeStyle='#2e7d32';
-  ctx.lineWidth=1.5;
+  ctx.lineWidth=2;
   
-  // Main body
+  // Main body (big round)
   ctx.beginPath();
-  ctx.ellipse(0,0,20,15,0,0,Math.PI*2);
+  ctx.ellipse(0,0,28,22,0,0,Math.PI*2);
   ctx.fill();
   ctx.stroke();
   
-  // Head (front)
+  // Head (front, slightly raised)
   ctx.beginPath();
-  ctx.ellipse(15,-2,12,10,0,0,Math.PI*2);
+  ctx.ellipse(18,-5,18,15,0,0,Math.PI*2);
   ctx.fill();
   ctx.stroke();
   
-  // Eye (single, side view)
+  // Eyes - big round eyes like reference
   ctx.fillStyle='#fff';
   ctx.beginPath();
-  ctx.arc(20,-5,6,0,Math.PI*2);
+  ctx.arc(25,-12,10,0,Math.PI*2);
   ctx.fill();
-  ctx.strokeStyle='#2e7d32';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(25,2,10,0,Math.PI*2);
+  ctx.fill();
   ctx.stroke();
   
-  // Pupil
+  // Pupils
   ctx.fillStyle='#000';
   ctx.beginPath();
-  ctx.arc(22,-5,2.5,0,Math.PI*2);
+  ctx.arc(27,-12,4,0,Math.PI*2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(27,2,4,0,Math.PI*2);
   ctx.fill();
   
   // Eye shine
   ctx.fillStyle='#fff';
   ctx.beginPath();
-  ctx.arc(23,-6,1,0,Math.PI*2);
+  ctx.arc(29,-14,2,0,Math.PI*2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(29,0,2,0,Math.PI*2);
   ctx.fill();
   
-  // Open mouth (pink) - shooting from here
+  // Open mouth - pink inside (shooting position)
   ctx.fillStyle='#ff4081';
   ctx.beginPath();
-  ctx.ellipse(27,0,4,3,0,0,Math.PI*2);
+  ctx.ellipse(34,-5,8,6,0,0,Math.PI*2);
   ctx.fill();
+  ctx.strokeStyle='#c2185b';
+  ctx.stroke();
   
-  // Front leg (extended up)
+  // Arms stretched forward (like reference - shooting pose)
   ctx.strokeStyle='#2e7d32';
-  ctx.lineWidth=3;
+  ctx.lineWidth=5;
   ctx.lineCap='round';
   ctx.beginPath();
-  ctx.moveTo(5,-10);
-  ctx.lineTo(15,-18);
-  ctx.lineTo(22,-15);
+  ctx.moveTo(8,-15);
+  ctx.lineTo(25,-25);
+  ctx.lineTo(38,-20);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(8,5);
+  ctx.lineTo(25,12);
+  ctx.lineTo(38,5);
   ctx.stroke();
   
-  // Back leg (visible from side)
-  ctx.lineWidth=4;
+  // Legs (at bottom, sitting)
+  ctx.lineWidth=6;
   ctx.beginPath();
-  ctx.moveTo(-10,-5);
-  ctx.lineTo(-18,0);
-  ctx.lineTo(-22,8);
+  ctx.moveTo(-15,-10);
+  ctx.lineTo(-25,-5);
+  ctx.lineTo(-30,5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-15,10);
+  ctx.lineTo(-25,5);
+  ctx.lineTo(-30,-5);
   ctx.stroke();
   
-  // Leg webbing
-  ctx.lineWidth=2;
+  // Feet
+  ctx.lineWidth=3;
   ctx.beginPath();
-  ctx.moveTo(-22,8);
-  ctx.lineTo(-18,12);
+  ctx.moveTo(-30,5);
+  ctx.lineTo(-35,8);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-30,-5);
+  ctx.lineTo(-35,-8);
   ctx.stroke();
   
   ctx.restore();
@@ -160,25 +186,24 @@ function drawFrog(x,y){
 function drawBeam(b){
   ctx.save();
   ctx.shadowColor='#ff4081';
-  ctx.shadowBlur=10;
+  ctx.shadowBlur=12;
   
-  const gradient=ctx.createLinearGradient(b.x,b.y,b.x+b.vx*b.life/10,b.y);
+  const gradient=ctx.createLinearGradient(b.x,b.y,b.x+60,b.y);
   gradient.addColorStop(0,'#ff4081');
   gradient.addColorStop(0.5,'#ff80ab');
   gradient.addColorStop(1,'#ff4081');
   
   ctx.strokeStyle=gradient;
-  ctx.lineWidth=4;
+  ctx.lineWidth=5;
   ctx.lineCap='round';
   ctx.beginPath();
   ctx.moveTo(b.x,b.y);
-  ctx.lineTo(b.x+b.vx*b.life/10,b.y);
+  ctx.lineTo(b.x+60,b.y);
   ctx.stroke();
   
-  // Sparkle at tip
   ctx.fillStyle='#fff';
   ctx.beginPath();
-  ctx.arc(b.x+b.vx*b.life/10,b.y,3,0,Math.PI*2);
+  ctx.arc(b.x+60,b.y,4,0,Math.PI*2);
   ctx.fill();
   
   ctx.restore();
@@ -189,7 +214,7 @@ function drawHeart(x,y,size){
   ctx.translate(x,y);
   ctx.fillStyle='#e91e63';
   ctx.shadowColor='#e91e63';
-  ctx.shadowBlur=10;
+  ctx.shadowBlur=12;
   ctx.beginPath();
   ctx.moveTo(0,size*0.3);
   ctx.bezierCurveTo(-size*0.5,-size*0.3,-size,-size*0.3,-size,size*0.1);
@@ -203,43 +228,67 @@ function drawHeart(x,y,size){
 function drawEnemy(e){
   ctx.save();
   ctx.translate(e.x,e.y);
-  ctx.rotate(Math.sin(e.wobble)*0.1);
   
   if(e.type==='bug'){
+    // Bug body
     ctx.fillStyle='#212121';
     ctx.beginPath();
-    ctx.ellipse(0,0,e.size,e.size*0.6,0,0,Math.PI*2);
+    ctx.ellipse(0,0,e.size,e.size*0.7,0,0,Math.PI*2);
     ctx.fill();
-    // Wings
-    ctx.fillStyle='rgba(200,200,200,0.5)';
-    ctx.beginPath();
-    ctx.ellipse(-2,-e.size*0.8,e.size*0.4,e.size*0.25,-0.3,0,Math.PI*2);
-    ctx.fill();
-    // Eye
+    // Legs
+    ctx.strokeStyle='#333';
+    ctx.lineWidth=2;
+    for(let i=-1;i<=1;i++){
+      ctx.beginPath();
+      ctx.moveTo(i*5,-e.size*0.5);
+      ctx.lineTo(i*5-5,-e.size);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(i*5,e.size*0.5);
+      ctx.lineTo(i*5-5,e.size);
+      ctx.stroke();
+    }
+    // Eyes
     ctx.fillStyle='#f44336';
     ctx.beginPath();
-    ctx.arc(e.size*0.5,0,2,0,Math.PI*2);
+    ctx.arc(e.size*0.6,-2,3,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(e.size*0.6,2,3,0,Math.PI*2);
     ctx.fill();
   } else if(e.type==='fly'){
     ctx.fillStyle='#5d4037';
     ctx.beginPath();
-    ctx.ellipse(0,0,e.size,e.size*0.7,0,0,Math.PI*2);
+    ctx.ellipse(0,0,e.size,e.size*0.8,0,0,Math.PI*2);
     ctx.fill();
     ctx.fillStyle='#e91e63';
     ctx.beginPath();
-    ctx.arc(e.size*0.3,0,e.size*0.4,0,Math.PI*2);
+    ctx.arc(e.size*0.5,-e.size*0.3,e.size*0.45,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(e.size*0.5,e.size*0.3,e.size*0.45,0,Math.PI*2);
+    ctx.fill();
+    // Wings
+    ctx.fillStyle='rgba(255,255,255,0.5)';
+    ctx.beginPath();
+    ctx.ellipse(-5,-e.size*0.8,e.size*0.4,e.size*0.25,0,0,Math.PI*2);
     ctx.fill();
   } else {
+    // Bee
     ctx.fillStyle='#ffc107';
     ctx.beginPath();
-    ctx.ellipse(0,0,e.size,e.size*0.5,0,0,Math.PI*2);
+    ctx.ellipse(0,0,e.size,e.size*0.6,0,0,Math.PI*2);
     ctx.fill();
     ctx.fillStyle='#000';
-    ctx.fillRect(-2,-e.size*0.5,2,e.size);
-    ctx.fillRect(1,-e.size*0.5,2,e.size);
+    for(let i=-2;i<=2;i++){
+      ctx.fillRect(i*e.size*0.25-1,-e.size*0.6,2,e.size*1.2);
+    }
     ctx.fillStyle='rgba(255,255,255,0.6)';
     ctx.beginPath();
-    ctx.ellipse(-e.size*0.2,-e.size*0.7,e.size*0.3,e.size*0.2,0,0,Math.PI*2);
+    ctx.ellipse(-e.size*0.3,-e.size*0.9,e.size*0.35,e.size*0.2,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-e.size*0.3,e.size*0.9,e.size*0.35,e.size*0.2,0,0,Math.PI*2);
     ctx.fill();
   }
   ctx.restore();
@@ -247,35 +296,38 @@ function drawEnemy(e){
 
 function drawGround(){
   ctx.fillStyle='#8d6e63';
-  ctx.fillRect(0,H-GROUND_HEIGHT,W,GROUND_HEIGHT);
+  ctx.fillRect(0,groundY,W,50);
   ctx.fillStyle='#66bb6a';
-  ctx.fillRect(0,H-GROUND_HEIGHT,W,6);
+  ctx.fillRect(0,groundY,W,8);
 }
 
 function drawBackground(){
   ctx.fillStyle='#5c94fc';
-  ctx.fillRect(0,0,W,H-GROUND_HEIGHT);
+  ctx.fillRect(0,0,W,groundY);
   
+  // Clouds
   ctx.fillStyle='#fff';
-  for(let i=0;i<4;i++){
-    const cx=((Date.now()/100+i*250)%(W+150))-75;
-    const cy=35+i*45;
+  for(let i=0;i<5;i++){
+    const cx=((Date.now()/120+i*200)%(W+120))-60;
+    const cy=30+i*35;
     ctx.beginPath();
-    ctx.arc(cx,cy,15,0,Math.PI*2);
-    ctx.arc(cx+12,cy-6,11,0,Math.PI*2);
-    ctx.arc(cx+24,cy,15,0,Math.PI*2);
+    ctx.arc(cx,cy,14,0,Math.PI*2);
+    ctx.arc(cx+12,cy-5,10,0,Math.PI*2);
+    ctx.arc(cx+22,cy,14,0,Math.PI*2);
     ctx.fill();
   }
   
+  // Hills
   ctx.fillStyle='#00b0ff';
   ctx.beginPath();
-  ctx.arc(120,H-GROUND_HEIGHT,80,Math.PI,0);
+  ctx.arc(100,groundY,70,Math.PI,0);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(W-80,H-GROUND_HEIGHT,70,Math.PI,0);
+  ctx.arc(W-100,groundY,80,Math.PI,0);
   ctx.fill();
 }
 
+let isJumping=false;
 let lastShot=0;
 let lastSpawn=0;
 function loop(ts){
@@ -283,17 +335,26 @@ function loop(ts){
   drawBackground();
   drawGround();
   
-  if(touching){
-    const diff=targetY-frogY;
-    frogY+=diff*0.15;
+  // Jump physics
+  if(touching && !isJumping){
+    frogVY=-12;
+    isJumping=true;
   }
-  frogY=Math.max(30,Math.min(H-GROUND_HEIGHT-15,frogY));
+  
+  frogVY+=0.5; // gravity
+  frogY+=frogVY;
+  
+  if(frogY>=groundY){
+    frogY=groundY;
+    frogVY=0;
+    isJumping=false;
+  }
   
   // Draw frog
-  drawFrog(frogX,frogY);
+  drawFrog(frogX,frogY, isJumping);
   
   // Shoot beams automatically
-  if(ts-lastShot>150 && !win){
+  if(ts-lastShot>200 && !win){
     shootBeam();
     lastShot=ts;
   }
@@ -308,10 +369,10 @@ function loop(ts){
       drawBeam(b);
     }
     
-    // Check collision with enemies
+    // Collision with enemies
     for(let j=enemies.length-1;j>=0;j--){
       const e=enemies[j];
-      if(Math.abs(b.x-e.x)<e.size && Math.abs(b.y-e.y)<e.size){
+      if(b.x+60>e.x-e.size && b.x<e.x+e.size && Math.abs(b.y-(e.y-e.size/2))<e.size){
         beams.splice(i,1);
         enemies.splice(j,1);
         score+=5+Math.floor(Math.random()*6);
@@ -336,14 +397,14 @@ function loop(ts){
     lastSpawn=ts;
   }
   
-  // Update and draw enemies
+  // Update and draw enemies (walk on ground)
   for(let i=enemies.length-1;i>=0;i--){
     const e=enemies[i];
     e.x+=e.vx;
     drawEnemy(e);
     
-    // Game over if enemy reaches frog
-    if(e.x<frogX+35 && Math.abs(e.y-frogY)<30){
+    // Game over if enemy hits frog (both on ground level)
+    if(e.x<frogX+35 && e.x+e.size>frogX-20 && frogY>=groundY-5){
       gameOver=true;
       document.getElementById('gameover').style.display='block';
     }
@@ -353,8 +414,8 @@ function loop(ts){
     }
   }
   
-  // Draw heart target
-  drawHeart(heartX,heartY,22);
+  // Heart target
+  drawHeart(heartX,heartY-15,20);
   
   if(!gameOver && !win) animId=requestAnimationFrame(loop);
 }
@@ -362,6 +423,7 @@ loop(0);
 
 function restart(){
   score=0;gameOver=false;win=false;beams=[];enemies=[];
+  frogY=groundY;frogVY=0;isJumping=false;
   document.getElementById('score').textContent='SCORE: 0';
   document.getElementById('progress').textContent='LOVE: 0%';
   document.getElementById('gameover').style.display='none';
