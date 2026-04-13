@@ -49,7 +49,7 @@ function getEnemySpeed(){
 }
 
 function getSpawnInterval(){
-  return Math.max(600,1200-getDifficulty()*100);
+  return Math.max(200,500-getDifficulty()*50);  // More monsters (faster spawn)
 }
 
 function resize(){
@@ -83,13 +83,14 @@ function spawnEnemy(){
 }
 
 function shootBullet(){
-  bullets.push({x:frogX+80,y:frogY-28,vx:2,life:300});
+  // Bullet same size as frog (100x40), aligned with mouth height (y=-30 from ground)
+  bullets.push({x:frogX+90,y:frogY-30,vx:2,life:300});
 }
 
 function drawFrog(x,y){
   ctx.save();
   ctx.translate(x,y);
-  // Frog: 483x148 -> display at 100x40 (same 2.5:1 ratio for both)
+  // Frog: 100x40 display size
   ctx.drawImage(frogImg, 0, 0, 483, 148, 0, -40, 100, 40);
   ctx.restore();
 }
@@ -97,7 +98,7 @@ function drawFrog(x,y){
 function drawBullet(b){
   ctx.save();
   ctx.translate(b.x, b.y);
-  // Bullet: 355x181 -> display at 100x40 (same 2.5:1 ratio for both)
+  // Bullet: same 100x40 size as frog, centered at y
   ctx.drawImage(bulletImg, 0, 0, 355, 181, -50, -20, 100, 40);
   ctx.restore();
 }
@@ -237,7 +238,8 @@ function loop(ts){
   
   drawFrog(frogX,frogY);
   
-  if(ts-lastShot>400 && !win){
+  // 5x slower shooting: 400 * 5 = 2000ms
+  if(ts-lastShot>2000 && !win){
     shootBullet();
     lastShot=ts;
   }
@@ -253,7 +255,7 @@ function loop(ts){
     
     for(let j=enemies.length-1;j>=0;j--){
       const e=enemies[j];
-      if(Math.abs(b.x-e.x)<e.size+25 && Math.abs(b.y-(e.y-e.size/2))<e.size+25){
+      if(Math.abs(b.x-e.x)<e.size+30 && Math.abs(b.y-(e.y-e.size/2))<e.size+30){
         bullets.splice(i,1);
         enemies.splice(j,1);
         score+=5+Math.floor(Math.random()*6);
