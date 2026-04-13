@@ -49,48 +49,87 @@ function getEnemySpeed(){
 }
 
 function getSpawnInterval(){
-  return Math.max(200,500-getDifficulty()*50);  // More monsters (faster spawn)
+  return Math.max(200,500-getDifficulty()*50);
 }
 
 function resize(){
   W=canvas.width=innerWidth;
   H=canvas.height=innerHeight;
   groundY=H-GROUND_HEIGHT;
-  frogX=20;
+  frogX=80;
   frogY=groundY;
   heartX=W-60;
-  heartY=groundY;
+  heartY=100;  // Heart target at top right
 }
 resize();
 window.addEventListener('resize',resize);
 
 let touching=false;
-canvas.addEventListener('touchstart',e=>{e.preventDefault();touching=true});
+let touchTargetX=W/2;
+let touchTargetY=H/2;
+
+canvas.addEventListener('touchstart',e=>{e.preventDefault();touching=true;touchTargetX=e.touches[0].clientX;touchTargetY=e.touches[0].clientY});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();touchTargetX=e.touches[0].clientX;touchTargetY=e.touches[0].clientY});
 canvas.addEventListener('touchend',e=>{e.preventDefault();touching=false});
-canvas.addEventListener('mousedown',e=>{touching=true});
+canvas.addEventListener('mousedown',e=>{touching=true;touchTargetX=e.clientX;touchTargetY=e.clientY});
+canvas.addEventListener('mousemove',e=>{if(touching){touchTargetX=e.clientX;touchTargetY=e.clientY}});
 canvas.addEventListener('mouseup',e=>{touching=false});
 
 function spawnEnemy(){
   const types=['bug','fly','bee'];
   const type=types[Math.floor(Math.random()*3)];
   const size=25+Math.random()*12;
+  
+  // Spawn from top OR right (random)
+  let x,y;
+  if(Math.random()>0.5){
+    // From top
+    x=Math.random()*W;
+    y=-size;
+  } else {
+    // From right
+    x=W+size;
+    y=Math.random()*(groundY-100);
+  }
+  
+  // Calculate direction towards heart target
+  const dx=heartX-x;
+  const dy=heartY-y;
+  const dist=Math.sqrt(dx*dx+dy*dy);
+  
   enemies.push({
-    x:W+size,
-    y:groundY-size,
-    vx:-getEnemySpeed(),
+    x,y,
+    vx:(dx/dist)*getEnemySpeed(),
+    vy:(dy/dist)*getEnemySpeed(),
     size,type
   });
 }
 
 function shootBullet(){
-  // Bullet same size as frog (100x40), aligned with mouth height (y=-30 from ground)
-  bullets.push({x:frogX+90,y:frogY-30,vx:2,life:300});
+  // Calculate angle from frog to touch position
+  const dx=touchTargetX-frogX;
+  const dy=touchTargetY-(frogY-30);
+  const angle=Math.atan2(dy,dx);
+  
+  // Clamp angle to 12:00 (up) to 3:00 (right)
+  // atan2 returns: -PI to PI
+  // 12:00 = -PI/2, 3:00 = 0
+  // So we clamp between -PI/2 and 0
+  const clampedAngle=Math.max(-Math.PI/2,Math.min(0,angle));
+  
+  const speed=4;
+  bullets.push({
+    x:frogX+80,
+    y:frogY-30,
+    vx:Math.cos(clampedAngle)*speed,
+    vy:Math.sin(clampedAngle)*speed,
+    life:120
+  });
 }
 
 function drawFrog(x,y){
   ctx.save();
   ctx.translate(x,y);
-  // Frog: 100x40 display size
   ctx.drawImage(frogImg, 0, 0, 483, 148, 0, -40, 100, 40);
   ctx.restore();
 }
@@ -98,7 +137,6 @@ function drawFrog(x,y){
 function drawBullet(b){
   ctx.save();
   ctx.translate(b.x, b.y);
-  // Bullet: same 100x40 size as frog, centered at y
   ctx.drawImage(bulletImg, 0, 0, 355, 181, -50, -20, 100, 40);
   ctx.restore();
 }
@@ -238,8 +276,8 @@ function loop(ts){
   
   drawFrog(frogX,frogY);
   
-  // 5x slower shooting: 400 * 5 = 2000ms
-  if(ts-lastShot>2000 && !win){
+  // Shoot towards touch position
+  if(ts-lastShot>300 && !win){
     shootBullet();
     lastShot=ts;
   }
@@ -247,6 +285,7 @@ function loop(ts){
   for(let i=bullets.length-1;i>=0;i--){
     const b=bullets[i];
     b.x+=b.vx;
+    b.y+=b.vy;
     b.life--;
     
     if(b.life>0){
@@ -255,7 +294,7 @@ function loop(ts){
     
     for(let j=enemies.length-1;j>=0;j--){
       const e=enemies[j];
-      if(Math.abs(b.x-e.x)<e.size+30 && Math.abs(b.y-(e.y-e.size/2))<e.size+30){
+      if(Math.abs(b.x-e.x)<e.size+30 && Math.abs(b.y-e.y)<e.size+30){
         bullets.splice(i,1);
         enemies.splice(j,1);
         score+=5+Math.floor(Math.random()*6);
@@ -269,7 +308,7 @@ function loop(ts){
       }
     }
     
-    if(b.x>W || b.life<=0){
+    if(b.x>W || b.y<0 || b.life<=0){
       bullets.splice(i,1);
     }
   }
@@ -282,19 +321,22 @@ function loop(ts){
   for(let i=enemies.length-1;i>=0;i--){
     const e=enemies[i];
     e.x+=e.vx;
+    e.y+=e.vy;
     drawEnemy(e);
     
-    if(e.x<frogX+60 && e.x+e.size>frogX && frogY>=groundY-10){
+    // Collision with frog
+    if(Math.abs(e.x-frogX)<50 && Math.abs(e.y-(frogY-20))<40){
       gameOver=true;
       document.getElementById('gameover').style.display='block';
     }
     
-    if(e.x<-e.size*2){
+    // Remove if off screen
+    if(e.x<-e.size*2 || e.y>groundY+e.size*2){
       enemies.splice(i,1);
     }
   }
   
-  drawHeart(heartX,heartY-20,22);
+  drawHeart(heartX,heartY,25);
   
   if(!gameOver && !win) animId=requestAnimationFrame(loop);
 }
