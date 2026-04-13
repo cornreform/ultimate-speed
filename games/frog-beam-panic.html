@@ -39,6 +39,18 @@ const TARGET_SCORE=100;
 const frogImg=document.getElementById('frog');
 const barImgs=[document.getElementById('bar1'),document.getElementById('bar2'),document.getElementById('bar3')];
 
+// Ensure images are loaded before starting
+let imagesLoaded=0;
+const totalImages=4;
+function imageLoaded(){
+  imagesLoaded++;
+  if(imagesLoaded>=totalImages){
+    loop(0);
+  }
+}
+frogImg.onload=imageLoaded;
+barImgs.forEach(b=>b.onload=imageLoaded);
+
 function getDifficulty(){
   return Math.floor(score/50);
 }
@@ -253,7 +265,6 @@ function loop(ts){
   
   if(!gameOver && !win) animId=requestAnimationFrame(loop);
 }
-loop(0);
 
 function restart(){
   score=0;gameOver=false;win=false;enemies=[];
