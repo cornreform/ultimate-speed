@@ -32,7 +32,7 @@ const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
 const frogImg=document.getElementById('frog');
 const bulletImg=document.getElementById('bullet');
 let W,H,score=0,gameOver=false,win=false,animId;
-let frogX,frogY,frogVY=0;
+let frogX,frogY;
 let bullets=[];
 let enemies=[];
 let heartX,heartY;
@@ -42,7 +42,6 @@ const GROUND_HEIGHT=50;
 
 let touchStartX=0;
 let touchStartY=0;
-let aimAngle=0;
 let isAiming=false;
 
 function getDifficulty(){
@@ -69,6 +68,7 @@ function resize(){
 resize();
 window.addEventListener('resize',resize);
 
+// Aim by touch and drag - full 360 degrees
 canvas.addEventListener('touchstart',e=>{e.preventDefault();touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;isAiming=true});
 canvas.addEventListener('touchmove',e=>{e.preventDefault();if(isAiming){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}});
 canvas.addEventListener('touchend',e=>{e.preventDefault();if(isAiming){shootBullet();isAiming=false}});
@@ -108,21 +108,22 @@ function shootBullet(){
   const dx=touchStartX-frogX;
   const dy=touchStartY-(frogY-30);
   const angle=Math.atan2(dy,dx);
-  const clampedAngle=Math.max(-Math.PI/2,Math.min(0,angle));
-  const speed=5;
+  const speed=6;
   bullets.push({
     x:frogX+60,
     y:frogY-30,
-    vx:Math.cos(clampedAngle)*speed,
-    vy:Math.sin(clampedAngle)*speed,
-    life:150
+    vx:Math.cos(angle)*speed,
+    vy:Math.sin(angle)*speed,
+    angle:angle,
+    life:200
   });
 }
 
 function drawFrog(x,y){
   ctx.save();
   ctx.translate(x,y);
-  ctx.drawImage(frogImg, 0, 0, 200, 90, 0, -36, 80, 36);
+  // Draw frog body centered at position
+  ctx.drawImage(frogImg, 0, 0, 200, 90, -40, -45, 80, 36);
   ctx.restore();
 }
 
@@ -131,16 +132,22 @@ function drawAimLine(){
     const dx=touchStartX-frogX;
     const dy=touchStartY-(frogY-30);
     const angle=Math.atan2(dy,dx);
-    const clampedAngle=Math.max(-Math.PI/2,Math.min(0,angle));
-    const len=80;
+    const len=100;
     
     ctx.save();
-    ctx.strokeStyle='rgba(255,255,255,0.5)';
-    ctx.lineWidth=2;
-    ctx.setLineDash([5,5]);
+    ctx.strokeStyle='rgba(255,255,255,0.7)';
+    ctx.lineWidth=3;
+    ctx.setLineDash([8,4]);
     ctx.beginPath();
     ctx.moveTo(frogX+60,frogY-30);
-    ctx.lineTo(frogX+60+Math.cos(clampedAngle)*len,frogY-30+Math.sin(clampedAngle)*len);
+    ctx.lineTo(frogX+60+Math.cos(angle)*len,frogY-30+Math.sin(angle)*len);
+    ctx.stroke();
+    
+    // Draw angle indicator arc
+    ctx.strokeStyle='rgba(255,255,255,0.4)';
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.arc(frogX+60,frogY-30,30,0,angle,angle>0);
     ctx.stroke();
     ctx.restore();
   }
@@ -149,6 +156,7 @@ function drawAimLine(){
 function drawBullet(b){
   ctx.save();
   ctx.translate(b.x, b.y);
+  ctx.rotate(b.angle);
   ctx.drawImage(bulletImg, 0, 0, 335, 141, -45, -19, 90, 38);
   ctx.restore();
 }
@@ -264,27 +272,13 @@ function drawBackground(){
   ctx.fill();
 }
 
-let isJumping=false;
 let lastSpawn=0;
 function loop(ts){
   ctx.clearRect(0,0,W,H);
   drawBackground();
   drawGround();
   
-  if(isAiming && !isJumping){
-    frogVY=-10;
-    isJumping=true;
-  }
-  
-  frogVY+=0.5;
-  frogY+=frogVY;
-  
-  if(frogY>=groundY){
-    frogY=groundY;
-    frogVY=0;
-    isJumping=false;
-  }
-  
+  // Frog stays on ground - no more jumping
   drawFrog(frogX,frogY);
   drawAimLine();
   
@@ -314,7 +308,7 @@ function loop(ts){
       }
     }
     
-    if(b.x>W || b.y<0 || b.life<=0){
+    if(b.x<0 || b.x>W || b.y<0 || b.y>H || b.life<=0){
       bullets.splice(i,1);
     }
   }
@@ -354,7 +348,6 @@ if(frogImg.complete && bulletImg.complete) loop(0);
 
 function restart(){
   score=0;gameOver=false;win=false;bullets=[];enemies=[];
-  frogY=groundY;frogVY=0;isJumping=false;
   document.getElementById('score').textContent='SCORE: 0';
   document.getElementById('progress').textContent='LOVE: 0%';
   document.getElementById('gameover').style.display='none';
