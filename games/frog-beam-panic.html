@@ -40,6 +40,11 @@ const TARGET_SCORE=100;
 let groundY;
 const GROUND_HEIGHT=50;
 
+let touchStartX=0;
+let touchStartY=0;
+let aimAngle=0;
+let isAiming=false;
+
 function getDifficulty(){
   return Math.floor(score/50);
 }
@@ -64,23 +69,19 @@ function resize(){
 resize();
 window.addEventListener('resize',resize);
 
-let touching=false;
-let touchTargetX=W/2;
-let touchTargetY=H/2;
+canvas.addEventListener('touchstart',e=>{e.preventDefault();touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;isAiming=true});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(isAiming){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}});
+canvas.addEventListener('touchend',e=>{e.preventDefault();if(isAiming){shootBullet();isAiming=false}});
 
-canvas.addEventListener('touchstart',e=>{e.preventDefault();touching=true;touchTargetX=e.touches[0].clientX;touchTargetY=e.touches[0].clientY});
-canvas.addEventListener('touchmove',e=>{e.preventDefault();touchTargetX=e.touches[0].clientX;touchTargetY=e.touches[0].clientY});
-canvas.addEventListener('touchend',e=>{e.preventDefault();touching=false});
-canvas.addEventListener('mousedown',e=>{touching=true;touchTargetX=e.clientX;touchTargetY=e.clientY});
-canvas.addEventListener('mousemove',e=>{if(touching){touchTargetX=e.clientX;touchTargetY=e.clientY}});
-canvas.addEventListener('mouseup',e=>{touching=false});
+canvas.addEventListener('mousedown',e=>{touchStartX=e.clientX;touchStartY=e.clientY;isAiming=true});
+canvas.addEventListener('mousemove',e=>{if(isAiming){touchStartX=e.clientX;touchStartY=e.clientY}});
+canvas.addEventListener('mouseup',e=>{if(isAiming){shootBullet();isAiming=false}});
 
 function spawnEnemy(){
   const types=['bug','fly','bee'];
   const type=types[Math.floor(Math.random()*3)];
   const size=28+Math.random()*15;
   
-  // Spawn from top OR right
   let x,y;
   if(Math.random()>0.5){
     x=Math.random()*W;
@@ -90,11 +91,10 @@ function spawnEnemy(){
     y=Math.random()*(groundY-50);
   }
   
-  enemies.push({x,y,size,type});
+  enemies.push({x,y,size,type,vx:0,vy:0});
 }
 
 function updateEnemyDirection(e){
-  // Move towards frog position
   const dx=frogX-e.x;
   const dy=(frogY-30)-e.y;
   const dist=Math.sqrt(dx*dx+dy*dy);
@@ -105,13 +105,13 @@ function updateEnemyDirection(e){
 }
 
 function shootBullet(){
-  const dx=touchTargetX-frogX;
-  const dy=touchTargetY-(frogY-30);
+  const dx=touchStartX-frogX;
+  const dy=touchStartY-(frogY-30);
   const angle=Math.atan2(dy,dx);
   const clampedAngle=Math.max(-Math.PI/2,Math.min(0,angle));
-  const speed=4;
+  const speed=5;
   bullets.push({
-    x:frogX+70,
+    x:frogX+60,
     y:frogY-30,
     vx:Math.cos(clampedAngle)*speed,
     vy:Math.sin(clampedAngle)*speed,
@@ -124,6 +124,26 @@ function drawFrog(x,y){
   ctx.translate(x,y);
   ctx.drawImage(frogImg, 0, 0, 200, 90, 0, -36, 80, 36);
   ctx.restore();
+}
+
+function drawAimLine(){
+  if(isAiming){
+    const dx=touchStartX-frogX;
+    const dy=touchStartY-(frogY-30);
+    const angle=Math.atan2(dy,dx);
+    const clampedAngle=Math.max(-Math.PI/2,Math.min(0,angle));
+    const len=80;
+    
+    ctx.save();
+    ctx.strokeStyle='rgba(255,255,255,0.5)';
+    ctx.lineWidth=2;
+    ctx.setLineDash([5,5]);
+    ctx.beginPath();
+    ctx.moveTo(frogX+60,frogY-30);
+    ctx.lineTo(frogX+60+Math.cos(clampedAngle)*len,frogY-30+Math.sin(clampedAngle)*len);
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 function drawBullet(b){
@@ -245,19 +265,18 @@ function drawBackground(){
 }
 
 let isJumping=false;
-let lastShot=0;
 let lastSpawn=0;
 function loop(ts){
   ctx.clearRect(0,0,W,H);
   drawBackground();
   drawGround();
   
-  if(touching && !isJumping){
-    frogVY=-13;
+  if(isAiming && !isJumping){
+    frogVY=-10;
     isJumping=true;
   }
   
-  frogVY+=0.55;
+  frogVY+=0.5;
   frogY+=frogVY;
   
   if(frogY>=groundY){
@@ -267,11 +286,7 @@ function loop(ts){
   }
   
   drawFrog(frogX,frogY);
-  
-  if(ts-lastShot>300 && !win){
-    shootBullet();
-    lastShot=ts;
-  }
+  drawAimLine();
   
   for(let i=bullets.length-1;i>=0;i--){
     const b=bullets[i];
@@ -331,17 +346,11 @@ function loop(ts){
   if(!gameOver && !win) animId=requestAnimationFrame(loop);
 }
 
-let imagesLoaded=0;
-function onImageLoad(){
-  imagesLoaded++;
-  if(imagesLoaded>=2){
-    loop(0);
-  }
-}
-frogImg.onload=onImageLoad;
-bulletImg.onload=onImageLoad;
-if(frogImg.complete) onImageLoad();
-if(bulletImg.complete) onImageLoad();
+// Wait for images
+let imagesReady=0;
+frogImg.onload=function(){imagesReady++;if(imagesReady>=2)loop(0);};
+bulletImg.onload=function(){imagesReady++;if(imagesReady>=2)loop(0);};
+if(frogImg.complete && bulletImg.complete) loop(0);
 
 function restart(){
   score=0;gameOver=false;win=false;bullets=[];enemies=[];
