@@ -2454,6 +2454,13 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     .booking-modal-content {
         flex-direction: column;
         padding: var(--space-md);
+        touch-action: pan-y;
+    }
+
+    .booking-left {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: 70vh;
     }
 
     .booking-right {
@@ -2469,5 +2476,17 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 
     .time-slots {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-input {
+        -webkit-appearance: none;
+        appearance: none;
+        border-radius: var(--radius-md);
+        font-size: 16px; /* Prevent iOS zoom on focus */
+    }
+
+    .booking-submit {
+        -webkit-appearance: none;
+        appearance: none;
     }
 }
