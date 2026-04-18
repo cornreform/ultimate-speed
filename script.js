@@ -1155,7 +1155,4 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initScrollAnimations();
     initModals();
-    initVehicleGrid(); // Now loads from Firestore
-    initStatsCounter();
-    initContactForm();
-});
+    initVehicleGrid(); // Now loads from Firestore\n    initStatsCounter();\n    initContactForm();\n\n    // PWA Service Worker Registration\n    if ('serviceWorker' in navigator) {\n      navigator.serviceWorker.register('/sw.js')\n        .then((registration) => {\n          console.log('Service Worker registered with scope:', registration.scope);\n        })\n        .catch((error) => {\n          console.log('Service Worker registration failed:', error);\n        });\n    }\n});
