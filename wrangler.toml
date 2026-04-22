@@ -1,0 +1,7 @@
+name = "usl-share"
+main = "worker.js"
+compatibility_date = "2026-04-22"
+
+[[r2_buckets]]
+binding = "USL_BUCKET"
+bucket_name = "usl-web"

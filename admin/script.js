@@ -350,46 +350,7 @@ async function submitVehicle() {
     }
 }
 
-async function uploadImages() {
-    if (selectedImages.length === 0) return [];
 
-    const IMGBB_API_KEY = '193460a1e84d6f73512c2c83c6aeb160';
-    const urls = [];
-
-    for (const file of selectedImages) {
-        // Convert file to base64
-        const base64 = await fileToBase64(file);
-
-        // Upload to imgBB
-        const formData = new FormData();
-        formData.append('key', IMGBB_API_KEY);
-        formData.append('image', base64);
-        formData.append('name', `${Date.now()}_${file.name}`);
-
-        const response = await fetch('https://api.imgbb.com/1/upload', {
-            method: 'POST',
-            body: formData
-        });
-
-        const data = await response.json();
-        if (data.data && data.data.url) {
-            urls.push(data.data.url);
-        } else {
-            console.error('imgBB upload failed:', data);
-        }
-    }
-
-    return urls;
-}
-
-function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-    });
-}
 
 // ================================================
 // Edit Modal
@@ -415,12 +376,14 @@ function initEditModal() {
 }
 
 function shareVehicle(vehicleId) {
-    const url = `https://www.ultimate-speed.hk/vehicle.html?id=${vehicleId}`;
+    const v = vehicles.find(v => v.id === vehicleId);
+    if (!v) return;
+    const url = generateShareLink(vehicleId, v);
     navigator.clipboard.writeText(url).then(() => {
         // Show toast notification
         const toast = document.createElement('div');
         toast.className = 'share-toast';
-        toast.textContent = '分享連結已複製！';
+        toast.textContent = 'Facebook Share Link 已複製！';
         document.body.appendChild(toast);
         setTimeout(() => toast.classList.add('show'), 10);
         setTimeout(() => {
@@ -429,7 +392,7 @@ function shareVehicle(vehicleId) {
         }, 2000);
     }).catch(() => {
         // Fallback for older browsers
-        prompt('複製以下分享連結：', url);
+        prompt('複製以下 Facebook Share Link：', url);
     });
 }
 
@@ -539,5 +502,52 @@ function initFilters() {
             currentFilter = e.target.dataset.filter;
             renderVehicleList();
         }
+    });
+}
+
+
+// Worker API endpoint (change to your deployed Worker URL)
+const WORKER_BASE_URL = 'https://usl-share.cornreform.workers.dev';
+
+async function uploadImages() {
+    if (selectedImages.length === 0) return [];
+
+    const urls = [];
+    for (const file of selectedImages) {
+        const formData = new FormData();
+        formData.append('image', file);
+        formData.append('name', `${Date.now()}_${file.name}`);
+
+        const response = await fetch(`${WORKER_BASE_URL}/api/upload`, {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        if (data.url) {
+            urls.push(data.url);
+        } else {
+            console.error('Upload failed:', data);
+            alert('圖片上傳失敗: ' + (data.error || 'Unknown error'));
+        }
+    }
+    return urls;
+}
+
+function generateShareLink(vehicleId, vehicleData) {
+    const params = new URLSearchParams();
+    params.set('title', `${vehicleData.year} ${vehicleData.make} ${vehicleData.model}`);
+    params.set('description', vehicleData.description || '');
+    params.set('image', vehicleData.images && vehicleData.images[0] ? vehicleData.images[0] : '');
+    params.set('price', vehicleData.price || '');
+    return `${WORKER_BASE_URL}/share/${vehicleId}?${params.toString()}`;
+}
+
+function copyShareLink(vehicleId, vehicleData) {
+    const link = generateShareLink(vehicleId, vehicleData);
+    navigator.clipboard.writeText(link).then(() => {
+        alert('Facebook Share Link 已複製到剪貼簿！');
+    }).catch(() => {
+        prompt('請複製以下連結:', link);
     });
 }
